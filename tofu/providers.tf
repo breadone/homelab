@@ -18,6 +18,11 @@ variable "proxmox_api_token" {
   sensitive = true
 }
 
+variable "proxmox_api_user" {
+  type = string
+  sensitive = true
+}
+
 provider "proxmox" {
   endpoint  = var.proxmox_endpoint
   api_token = var.proxmox_api_token
@@ -25,6 +30,6 @@ provider "proxmox" {
 
   ssh {
     agent    = true
-    username = "root"
+    username = var.proxmox_api_user
   }
 }
