@@ -511,3 +511,64 @@ resource "proxmox_virtual_environment_vm" "dockerbox" {
     up_delay   = 30
   }
 }
+
+resource "proxmox_virtual_environment_vm" "test-vm" {
+  name      = "test-vm"
+  node_name = "breadbox"
+
+  agent {
+    enabled = true
+    trim    = true
+  }
+
+  cpu {
+    cores = 2
+    type  = "host"
+  }
+
+  memory {
+    dedicated = 2048
+  }
+
+  disk {
+    datastore_id = "local-lvm"
+    file_id      = proxmox_virtual_environment_download_file.debian_13_cloudimg.id
+    interface    = "scsi0"
+    size         = 8
+    discard      = "on"
+    ssd          = true
+  }
+
+  network_device {
+    bridge = "ivmbr"
+    model  = "virtio"
+  }
+
+  initialization {
+    datastore_id        = "local-lvm"
+    interface           = "ide0"
+    vendor_data_file_id = proxmox_virtual_environment_file.debian_cloud_init_snippet.id
+
+    user_account {
+      username = var.user_bread.username
+      keys     = var.user_bread.keys
+    }
+
+    ip_config {
+      ipv4 {
+        address = "dhcp"
+      }
+    }
+  }
+
+  lifecycle {
+    ignore_changes = [
+      initialization,
+      mac_addresses,
+      ipv4_addresses,
+      ipv6_addresses,
+      network_interface_names,
+    ]
+  }
+}
+
