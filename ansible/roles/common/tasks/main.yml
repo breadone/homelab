@@ -28,19 +28,17 @@
     key: "{{ item }}"
   loop: "{{ ssh_authorized_keys }}"
 
-# - name: Ensure local NVMe database directory exists
-#   ansible.builtin.file:
-#     path: /opt/db
-#     state: directory
-#     owner: root
-#     group: root
-#     mode: "0755"
+- name: Install Caddy local CA certificate
+  ansible.builtin.copy:
+    src: cert.crt
+    dest: /usr/local/share/ca-certificates/caddy-local-ca.crt
+    owner: root
+    group: root
+    mode: "0644"
+  register: caddy_ca_certificate
 
-# - name: Mount NFS shares from storagebox
-#   ansible.posix.mount:
-#     src: "{{ item.src }}"
-#     path: "{{ item.path }}"
-#     fstype: nfs
-#     opts: "{{ item.opts }}"
-#     state: mounted
-#   loop: "{{ nfs_mounts | default([]) }}"
+- name: Update system CA trust store
+  ansible.builtin.command:
+    cmd: update-ca-certificates
+  when: caddy_ca_certificate.changed
+  changed_when: true
