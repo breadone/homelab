@@ -507,7 +507,7 @@ resource "proxmox_virtual_environment_vm" "dockerbox" {
     }
   }
   memory {
-    dedicated      = 16384
+    dedicated      = 8192
     floating       = 0
     keep_hugepages = false
     shared         = 0
