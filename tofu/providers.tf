@@ -7,6 +7,14 @@ terraform {
     }
   }
 
+  backend "s3" {
+    bucket       = var.backend_bucket_name
+    key          = "hl4/terraform.tfstate"
+    region       = "ap-southeast-6"
+    encrypt      = true
+    use_lockfile = true
+  }
+
   encryption {
     key_provider "pbkdf2" "main" {
       passphrase = var.state_encryption_passphrase
@@ -26,6 +34,10 @@ terraform {
       enforced = true
     }
   }
+}
+
+variable "backend_bucket_name" {
+  type = string
 }
 
 variable "state_encryption_passphrase" {

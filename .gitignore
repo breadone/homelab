@@ -2,3 +2,4 @@
 tofu/secrets.auto.tfvars
 tofu/.terraform*
 .env
+**.tfstate*
