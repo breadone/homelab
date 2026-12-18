@@ -1,0 +1,34 @@
+- name: Create Komodo Core configuration directory
+  ansible.builtin.file:
+    path: /opt/komodo
+    state: directory
+    owner: root
+    group: root
+    mode: "0750"
+
+- name: Configure Komodo Core environment
+  ansible.builtin.template:
+    src: core.env.j2
+    dest: /opt/komodo/core.env
+    owner: root
+    group: root
+    mode: "0600"
+
+- name: Configure Komodo Core Compose stack
+  ansible.builtin.template:
+    src: compose.yaml.j2
+    dest: /opt/komodo/compose.yaml
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Start Komodo Core
+  community.docker.docker_compose_v2:
+    project_name: komodo
+    project_src: /opt/komodo
+    files:
+      - compose.yaml
+    env_files:
+      - core.env
+    state: present
+    pull: always

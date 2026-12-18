@@ -7,3 +7,14 @@ ssh_authorized_keys:
 komodo_core_address: "http://192.168.213.6:9120" # todo: replace with domain
 komodo_onboarding_key: "{{ vault_komodo_onboarding_key }}"
 komodo_periphery_port: 8120
+
+komodo_host: "http://192.168.213.6:9120"
+komodo_title: "Homelab Komodo"
+komodo_database_username: admin
+komodo_database_password: "{{ vault_komodo_db_password }}"
+komodo_init_admin_username: admin
+komodo_init_admin_password: "{{ vault_komodo_init_admin_password }}"
+komodo_webhook_secret: "{{ vault_komodo_webhook_secret }}"
+komodo_jwt_secret: "{{ vault_komodo_jwt_secret }}"
+komodo_backups_path: /opt/komodo/backups
+komodo_core_image_tag: "2"
