@@ -1,0 +1,46 @@
+- name: Set timezone
+  community.general.timezone:
+    name: "{{ timezone }}"
+
+- name: Install baseline packages
+  ansible.builtin.apt:
+    name:
+      - curl
+      - git
+      - btop
+      - nfs-common
+      - qemu-guest-agent
+      - ca-certificates
+      - neovim
+    state: present
+    update_cache: true
+
+- name: Ensure qemu-guest-agent is running
+  ansible.builtin.service:
+    name: qemu-guest-agent
+    state: started
+    enabled: true
+
+- name: Sync SSH authorized keys
+  ansible.posix.authorized_key:
+    user: "{{ ansible_user }}"
+    state: present
+    key: "{{ item }}"
+  loop: "{{ ssh_authorized_keys }}"
+
+# - name: Ensure local NVMe database directory exists
+#   ansible.builtin.file:
+#     path: /opt/db
+#     state: directory
+#     owner: root
+#     group: root
+#     mode: "0755"
+
+# - name: Mount NFS shares from storagebox
+#   ansible.posix.mount:
+#     src: "{{ item.src }}"
+#     path: "{{ item.path }}"
+#     fstype: nfs
+#     opts: "{{ item.opts }}"
+#     state: mounted
+#   loop: "{{ nfs_mounts | default([]) }}"
