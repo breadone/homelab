@@ -1,0 +1,8 @@
+timezone: Pacific/Auckland
+nfs_server: 192.168.213.8 # storagebox IP on ivmbr
+
+ssh_authorized_keys:
+  - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOJrGnU9yqE+cHU1xH4ijsvcjhSev10gCCDXs8lNlk7G"
+
+komodo_passkey: "{{ vault_komodo_token }}"
+komodo_periphery_port: 8120

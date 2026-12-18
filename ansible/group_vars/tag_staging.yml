@@ -1,0 +1,12 @@
+nfs_mounts:
+  - src: "{{ nfs_server }}:/srv/nfs/media"
+    path: /mnt/nfs/media
+    opts: ro,noatime,_netdev   # readonly so staging can never alter prod media
+    
+  - src: "{{ nfs_server }}:/srv/nfs/staging/appdata"
+    path: /mnt/nfs/appdata
+    opts: rw,noatime,_netdev
+
+  - src: "{{ nfs_server }}:/srv/nfs/staging/db-dumps"
+    path: /mnt/nfs/db-dumps
+    opts: rw,noatime,_netdev
