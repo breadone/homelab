@@ -1,0 +1,5 @@
+- name: Restart periphery
+  ansible.builtin.service:
+    name: periphery
+    state: restarted
+    enabled: true

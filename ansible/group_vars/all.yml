@@ -4,5 +4,6 @@ nfs_server: 192.168.213.8 # storagebox IP on ivmbr
 ssh_authorized_keys:
   - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOJrGnU9yqE+cHU1xH4ijsvcjhSev10gCCDXs8lNlk7G"
 
-komodo_passkey: "{{ vault_komodo_token }}"
+komodo_core_address: "http://192.168.213.6:9120" # todo: replace with domain
+komodo_onboarding_key: "{{ vault_komodo_onboarding_key }}"
 komodo_periphery_port: 8120

@@ -1,0 +1,20 @@
+- name: Check if Komodo Periphery is already installed
+  ansible.builtin.stat:
+    path: /usr/local/bin/periphery
+  register: periphery_bin
+
+- name: Install and onboard Komodo Periphery agent
+  ansible.builtin.shell: |
+    curl -sSL https://raw.githubusercontent.com/moghtech/komodo/main/scripts/setup-periphery.py \
+      | python3 - \
+      --core-address="{{ komodo_core_address }}" \
+      --connect-as="{{ inventory_hostname }}"
+  environment:
+    PERIPHERY_ONBOARDING_KEY: "{{ komodo_onboarding_key }}"
+  when: not periphery_bin.stat.exists
+
+- name: Ensure periphery systemd service is running
+  ansible.builtin.service:
+    name: periphery
+    state: started
+    enabled: true
