@@ -43,7 +43,12 @@ variable "proxmox_api_token" {
   sensitive = true
 }
 
-variable "proxmox_api_user" {
+variable "pveadmin_user" {
+  type = string
+  sensitive = true
+}
+
+variable "pveadmin_password" {
   type = string
   sensitive = true
 }
@@ -55,6 +60,7 @@ provider "proxmox" {
 
   ssh {
     agent    = true
-    username = var.proxmox_api_user
+    username = var.pveadmin_user
+    password = var.pveadmin_password
   }
 }
