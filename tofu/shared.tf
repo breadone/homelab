@@ -28,6 +28,7 @@ resource "proxmox_virtual_environment_file" "debian_cloud_init_snippet" {
         - qemu-guest-agent
       runcmd:
         - systemctl enable --now qemu-guest-agent
+        - networkctl reconfigure eth0
     EOF
   }
 }

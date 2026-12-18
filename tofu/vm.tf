@@ -559,6 +559,11 @@ resource "proxmox_virtual_environment_vm" "test-vm" {
         address = "dhcp"
       }
     }
+
+    dns {
+      domain = "bx"
+    }
+
   }
 
   lifecycle {
