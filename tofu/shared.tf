@@ -1,7 +1,7 @@
 resource "proxmox_virtual_environment_download_file" "debian_13_lxc" {
   content_type = "vztmpl"
   datastore_id = "local"
-  node_name    = "breadbox"
+  node_name    = var.node_name
   overwrite_unmanaged = true
   url          = "http://download.proxmox.com/images/system/debian-13-standard_13.6-1_amd64.tar.zst"
 }
@@ -9,7 +9,7 @@ resource "proxmox_virtual_environment_download_file" "debian_13_lxc" {
 resource "proxmox_virtual_environment_download_file" "debian_13_cloudimg" {
   content_type = "iso"
   datastore_id = "local"
-  node_name    = "breadbox"
+  node_name    = var.node_name
   url          = "https://cloud.debian.org/images/cloud/trixie/latest/debian-13-genericcloud-amd64.qcow2"
   file_name    = "debian-13-genericcloud-amd64.img"
 }
@@ -17,7 +17,7 @@ resource "proxmox_virtual_environment_download_file" "debian_13_cloudimg" {
 resource "proxmox_virtual_environment_file" "debian_cloud_init_snippet" {
   content_type = "snippets"
   datastore_id = "local"
-  node_name    = "breadbox"
+  node_name    = var.node_name
 
   source_raw {
     file_name = "debian-qemu-agent.yaml"
@@ -31,6 +31,10 @@ resource "proxmox_virtual_environment_file" "debian_cloud_init_snippet" {
         - networkctl reconfigure eth0
     EOF
   }
+}
+
+variable "node_name" {
+  default = "breadbox"
 }
 
 variable "user_bread" {

@@ -35,7 +35,7 @@ resource "proxmox_virtual_environment_vm" "storagebox" {
     trunks       = ""
     vlan_id      = 0
   }]
-  node_name           = "breadbox"
+  node_name           = var.node_name
   on_boot             = true
   pool_id             = ""
   protection          = false
@@ -187,7 +187,7 @@ resource "proxmox_virtual_environment_vm" "networkbox" {
     trunks       = ""
     vlan_id      = 0
   }]
-  node_name           = "breadbox"
+  node_name           = var.node_name
   on_boot             = true
   pool_id             = ""
   protection          = false
@@ -298,7 +298,7 @@ resource "proxmox_virtual_environment_vm" "homeassistant" {
     trunks       = ""
     vlan_id      = 0
   }]
-  node_name           = "breadbox"
+  node_name           = var.node_name
   on_boot             = true
   pool_id             = ""
   protection          = false
@@ -435,7 +435,7 @@ resource "proxmox_virtual_environment_vm" "dockerbox" {
     trunks       = ""
     vlan_id      = 0
   }]
-  node_name           = "breadbox"
+  node_name           = var.node_name
   on_boot             = true
   pool_id             = ""
   protection          = false
@@ -524,7 +524,7 @@ resource "proxmox_virtual_environment_vm" "dockerbox" {
 
 # resource "proxmox_virtual_environment_vm" "test-vm" {
 #   name      = "test-vm"
-#   node_name = "breadbox"
+#   node_name = var.node_name
 
 #   agent {
 #     enabled = true

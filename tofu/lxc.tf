@@ -2,7 +2,7 @@ resource "proxmox_virtual_environment_container" "technitium" {
   description           = ""
   environment_variables = {}
   hook_script_file_id   = ""
-  node_name             = "breadbox"
+  node_name             = var.node_name
   pool_id               = null
   protection            = false
   start_on_boot         = true
@@ -79,7 +79,7 @@ resource "proxmox_virtual_environment_container" "logbox" {
   description           = ""
   environment_variables = {}
   hook_script_file_id   = ""
-  node_name             = "breadbox"
+  node_name             = var.node_name
   pool_id               = null
   protection            = false
   start_on_boot         = false
@@ -156,7 +156,7 @@ resource "proxmox_virtual_environment_container" "tsbox" {
   description           = ""
   environment_variables = {}
   hook_script_file_id   = ""
-  node_name             = "breadbox"
+  node_name             = var.node_name
   pool_id               = null
   protection            = false
   start_on_boot         = false
@@ -256,7 +256,7 @@ resource "proxmox_virtual_environment_container" "gpubox" {
   description           = ""
   environment_variables = {}
   hook_script_file_id   = ""
-  node_name             = "breadbox"
+  node_name             = var.node_name
   pool_id               = null
   protection            = false
   start_on_boot         = true
