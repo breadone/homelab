@@ -30,7 +30,7 @@
 
 - name: Install Caddy local CA certificate
   ansible.builtin.copy:
-    src: cert.crt
+    src: ../templates/cert.crt
     dest: /usr/local/share/ca-certificates/caddy-local-ca.crt
     owner: root
     group: root

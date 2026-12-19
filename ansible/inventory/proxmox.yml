@@ -13,5 +13,5 @@ keyed_groups:
 
 # groups hosts by proxmox tag, extract ip addresses from proxmox plugin output
 compose:
-  ansible_host: (proxmox_agent_interfaces | default([]) | selectattr('name', 'ne', 'lo') | map(attribute='ip-addresses') | flatten | select('match', '^192\.168\.') | first | regex_replace('/.*$', '')) if (proxmox_agent_interfaces is defined and (proxmox_agent_interfaces | selectattr('name', 'ne', 'lo') | map(attribute='ip-addresses') | flatten | select('match', '^192\.168\.') | list | length > 0)) else (proxmox_ipconfig0.ip | default('') | regex_replace('/.*$', ''))
+  ansible_host: ((proxmox_agent_interfaces | default([]) | selectattr('name', 'ne', 'lo') | map(attribute='ip-addresses') | flatten | select('match', '^192\.168\.') | first) | default(proxmox_ipconfig0.ip | default(''), true)) | regex_replace('/.*$', '')
 
