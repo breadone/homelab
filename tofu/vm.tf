@@ -390,9 +390,6 @@ resource "proxmox_virtual_environment_vm" "homeassistant" {
     ignore_changes = [
       initialization,
       mac_addresses,
-      ipv4_addresses,
-      ipv6_addresses,
-      network_interface_names,
     ]
   }
 }
@@ -520,70 +517,74 @@ resource "proxmox_virtual_environment_vm" "dockerbox" {
     order      = 20
     up_delay   = 30
   }
+  lifecycle {
+    ignore_changes = [
+      initialization,
+      mac_addresses,
+    ]
+  }
 }
 
-# resource "proxmox_virtual_environment_vm" "test-vm" {
-#   name      = "test-vm"
-#   node_name = var.node_name
+resource "proxmox_virtual_environment_vm" "dockerbox-staging" {
+  name      = "dockerbox-staging"
+  node_name = var.node_name
+  tags = [ "docker", "staging" ]
 
-#   agent {
-#     enabled = true
-#     trim    = true
-#   }
+  agent {
+    enabled = true
+    trim    = true
+  }
 
-#   cpu {
-#     cores = 2
-#     type  = "host"
-#   }
+  cpu {
+    cores = 2
+    type  = "host"
+  }
 
-#   memory {
-#     dedicated = 2048
-#   }
+  memory {
+    dedicated = 4096
+  }
 
-#   disk {
-#     datastore_id = "local-lvm"
-#     file_id      = proxmox_virtual_environment_download_file.debian_13_cloudimg.id
-#     interface    = "scsi0"
-#     size         = 8
-#     discard      = "on"
-#     ssd          = true
-#   }
+  disk {
+    datastore_id = "local-lvm"
+    file_id      = proxmox_virtual_environment_download_file.debian_13_cloudimg.id
+    interface    = "scsi0"
+    size         = 12
+    discard      = "on"
+    ssd          = true
+  }
 
-#   network_device {
-#     bridge = "ivmbr"
-#     model  = "virtio"
-#   }
+  network_device {
+    bridge = "ivmbr"
+    model  = "virtio"
+  }
 
-#   initialization {
-#     datastore_id        = "local-lvm"
-#     interface           = "ide0"
-#     vendor_data_file_id = proxmox_virtual_environment_file.debian_cloud_init_snippet.id
+  initialization {
+    datastore_id        = "local-lvm"
+    interface           = "ide0"
+    vendor_data_file_id = proxmox_virtual_environment_file.debian_cloud_init_snippet.id
 
-#     user_account {
-#       username = var.user_bread.username
-#       keys     = var.user_bread.keys
-#     }
+    user_account {
+      username = var.user_bread.username
+      keys     = var.user_bread.keys
+    }
 
-#     ip_config {
-#       ipv4 {
-#         address = "dhcp"
-#       }
-#     }
+    ip_config {
+      ipv4 {
+        address = "dhcp"
+      }
+    }
 
-#     dns {
-#       domain = "bx"
-#     }
+    dns {
+      domain = "bx"
+    }
 
-#   }
+  }
 
-#   lifecycle {
-#     ignore_changes = [
-#       initialization,
-#       mac_addresses,
-#       ipv4_addresses,
-#       ipv6_addresses,
-#       network_interface_names,
-#     ]
-#   }
-# }
+  lifecycle {
+    ignore_changes = [
+      initialization,
+      mac_addresses,
+    ]
+  }
+}
 
