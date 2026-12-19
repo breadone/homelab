@@ -159,7 +159,7 @@ resource "proxmox_virtual_environment_container" "tsbox" {
   node_name             = var.node_name
   pool_id               = null
   protection            = false
-  start_on_boot         = false
+  start_on_boot         = true
   started               = true
   tags                  = ["_networking"]
   template              = false
