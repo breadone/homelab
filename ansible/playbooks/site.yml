@@ -4,15 +4,16 @@
   roles:
     - common
 
-- name: Configure Docker & Komodo Periphery nodes
-  hosts: tag_docker
-  become: true
-  roles:
-    - komodo_periphery
-
 - name: Bootstrap Komodo Core
   hosts: tag_komodo_core
   become: true
   roles:
     - docker
     - komodo_core
+
+- name: Configure Docker & Komodo Periphery nodes
+  hosts: tag_docker
+  become: true
+  roles:
+    - docker
+    - komodo_periphery
