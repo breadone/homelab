@@ -41,6 +41,13 @@
     group: root
     mode: "0755"
 
+- name: Create mount directories
+  ansible.builtin.file:
+    path: "{{ item.path }}"
+    state: directory
+    mode: 0774
+  loop: "{{ nfs_mounts | default([]) }}"
+
 - name: Mount NFS shares from storagebox
   ansible.posix.mount:
     src: "{{ item.src }}"
