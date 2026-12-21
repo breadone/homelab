@@ -32,7 +32,7 @@ jobs:
           aws-region: ap-southeast-2
 
       - name: Connect to Tailscale
-        uses: tailscale/github-action@v3
+        uses: tailscale/github-action@v4
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
@@ -43,18 +43,27 @@ jobs:
         uses: opentofu/setup-opentofu@v1
 
       - name: OpenTofu Init
+        env:
+          TF_VAR_state_encryption_passphrase: ${{ secrets.TF_VAR_STATE_ENCRYPTION_PASSPHRASE }}
+          TF_VAR_backend_bucket_name: ${{ vars.TF_VAR_BACKEND_BUCKET_NAME }}
         run: tofu init
 
       - name: OpenTofu Plan
         id: plan
         env:
-          PROXMOX_TOKEN_SECRET: ${{ secrets.PROXMOX_API_TOKEN }}
-          TF_VAR_state_encryption_passphrase: ${{ secrets.TF_STATE_PASSPHRASE }}
+          TF_VAR_state_encryption_passphrase: ${{ secrets.TF_VAR_STATE_ENCRYPTION_PASSPHRASE }}
+          TF_VAR_backend_bucket_name: ${{ vars.TF_VAR_BACKEND_BUCKET_NAME }}
+          TF_VAR_proxmox_api_token: ${{ secrets.TF_VAR_PROXMOX_API_TOKEN }}
+          TF_VAR_pveadmin_user: ${{ secrets.TF_VAR_PVEADMIN_USER }}
+          TF_VAR_pveadmin_password: ${{ secrets.TF_VAR_PVEADMIN_PASSWORD }}
         run: tofu plan -no-color -out=tfplan
 
       - name: OpenTofu Apply (on push to main)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
         env:
-          PROXMOX_TOKEN_SECRET: ${{ secrets.PROXMOX_API_TOKEN }}
-          TF_VAR_state_encryption_passphrase: ${{ secrets.TF_STATE_PASSPHRASE }}
+          TF_VAR_state_encryption_passphrase: ${{ secrets.TF_VAR_STATE_ENCRYPTION_PASSPHRASE }}
+          TF_VAR_backend_bucket_name: ${{ vars.TF_VAR_BACKEND_BUCKET_NAME }}
+          TF_VAR_proxmox_api_token: ${{ secrets.TF_VAR_PROXMOX_API_TOKEN }}
+          TF_VAR_pveadmin_user: ${{ secrets.TF_VAR_PVEADMIN_USER }}
+          TF_VAR_pveadmin_password: ${{ secrets.TF_VAR_PVEADMIN_PASSWORD }}
         run: tofu apply -auto-approve tfplan
