@@ -1,0 +1,8 @@
+/srv/nfs     192.168.213.0/24(rw,sync,no_subtree_check,no_root_squash,insecure)
+/srv/nfs/Pictures     192.168.0.0/16(rw,sync,no_subtree_check,insecure,all_squash,anonuid=1000,anongid=1000)
+
+
+# Old exports kept for BC
+/ext/media     192.168.213.0/24(rw,sync,no_subtree_check,no_root_squash,insecure)
+/ext/datacore     192.168.213.0/24(rw,sync,no_subtree_check,no_root_squash,insecure)
+/ext/Pictures     192.168.0.0/16(rw,sync,no_subtree_check,insecure,all_squash,anonuid=1000,anongid=1000)

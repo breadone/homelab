@@ -1,5 +1,5 @@
 timezone: Pacific/Auckland
-nfs_server: 192.168.213.8 # storagebox IP on ivmbr
+nfs_server: storagebox.bx # storagebox IP on ivmbr
 
 ssh_authorized_keys:
   - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOJrGnU9yqE+cHU1xH4ijsvcjhSev10gCCDXs8lNlk7G"
