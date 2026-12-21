@@ -29,7 +29,7 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::796401375691:role/gh-action-oidc-homelab-iac
-          aws-region: ap-southeast-6
+          aws-region: ap-southeast-2
 
       - name: Connect to Tailscale
         uses: tailscale/github-action@v3
