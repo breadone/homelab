@@ -27,7 +27,8 @@
 - name: Start nfs kernel server
   ansible.builtin.systemd_service:
     name: nfs-kernel-server
-    state: started
+    state: reloaded
+    enabled: true
 
 - name: Reload exports
   ansible.builtin.command:

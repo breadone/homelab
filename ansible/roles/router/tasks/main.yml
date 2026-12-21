@@ -1,0 +1,28 @@
+- name: Install packages
+  ansible.builtin.apt:
+    name:
+      - nftables
+    update_cache: true
+    state: present
+
+- name: Install network interface configuration
+  ansible.builtin.template:
+    src: interfaces
+    dest: /etc/network/interfaces
+    mode: "0755"
+    owner: root
+    group: root
+  
+- name: Install nftables configuration
+  ansible.builtin.template:
+    src: nftables.conf
+    dest: /etc/nftables.conf
+    mode: "0644"
+    owner: root
+    group: root
+  
+- name: Enable nftables
+  ansible.builtin.service:
+    name: nftables
+    state: reload
+    enabled: true
