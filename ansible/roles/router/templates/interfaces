@@ -1,0 +1,16 @@
+source /etc/network/interfaces.d/*
+
+# The loopback network interface
+auto lo
+iface lo inet loopback
+
+# The primary network interface
+allow-hotplug ens18
+iface ens18 inet dhcp
+# This is an autoconfigured IPv6 interface
+iface ens18 inet6 auto
+
+auto ens19
+iface ens19 inet static
+	address 192.168.213.1
+	netmask 255.255.255.0
