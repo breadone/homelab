@@ -1,0 +1,12 @@
+# Staging Stack deploys when `env-staging` branch updates
+[[stack]]
+name = "openspeedtest"
+tags = ["staging"]
+config.server = "dockerbox-staging"
+config.repo = "breadone/homelab"
+config.branch = "env-staging"
+config.run_directory = "stacks/openspeedtest"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.webhook_enabled = true
+config.destroy_before_deploy = false
