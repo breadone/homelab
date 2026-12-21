@@ -2,25 +2,33 @@
   ansible.builtin.file:
     path: /opt/komodo
     state: directory
-    owner: root
-    group: root
+    owner: 1000
+    group: 1000
     mode: "0750"
 
 - name: Configure Komodo Core environment
   ansible.builtin.template:
     src: core.env.j2
     dest: /opt/komodo/core.env
-    owner: root
-    group: root
+    owner: 1000
+    group: 1000
     mode: "0600"
 
 - name: Configure Komodo Core Compose stack
   ansible.builtin.template:
     src: compose.yaml.j2
     dest: /opt/komodo/compose.yaml
-    owner: root
-    group: root
+    owner: 1000
+    group: 1000
     mode: "0644"
+
+- name: Ensure FerretDB state directory exists with UID 1000
+  ansible.builtin.file:
+    path: /opt/db/komodo-ferretdb
+    state: directory
+    owner: 1000
+    group: 1000
+    mode: "0755"
 
 - name: Start Komodo Core
   community.docker.docker_compose_v2:

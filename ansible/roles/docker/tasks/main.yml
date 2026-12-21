@@ -57,8 +57,8 @@
   ansible.builtin.file:
     path: /opt/db
     state: directory
-    owner: root
-    group: root
+    owner: 1000
+    group: 1000
     mode: "0755"
 
 - name: Create mount directories
@@ -66,6 +66,7 @@
     path: "{{ item.path }}"
     state: directory
     mode: 0774
+    owner: 1000
   loop: "{{ nfs_mounts | default([]) }}"
 
 - name: Mount NFS shares from storagebox
