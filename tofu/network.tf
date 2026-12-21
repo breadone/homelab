@@ -3,7 +3,7 @@ resource "proxmox_virtual_environment_network_linux_bridge" "vmbr0" {
   name      = "vmbr0"
   address   = "192.168.88.5/24"
   gateway   = "192.168.88.1"
-  ports     = ["nic0"]
+  ports     = ["enp4s0"]
   autostart = true
 }
 

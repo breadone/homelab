@@ -147,6 +147,20 @@ resource "proxmox_virtual_environment_vm" "storagebox" {
   operating_system {
     type = "l26"
   }
+
+  agent {
+    enabled = true
+    timeout = "15m"
+    trim    = false
+    type    = "virtio"
+  }
+
+  lifecycle {
+    ignore_changes = [
+      initialization,
+      mac_addresses,
+    ]
+  }
 }
 
 # __generated__ by OpenTofu
@@ -257,6 +271,13 @@ resource "proxmox_virtual_environment_vm" "networkbox" {
     down_delay = -1
     order      = 1
     up_delay   = -1
+  }
+
+  lifecycle {
+    ignore_changes = [
+      initialization,
+      mac_addresses,
+    ]
   }
 }
 
