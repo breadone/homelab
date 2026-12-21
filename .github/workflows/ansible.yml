@@ -1,0 +1,81 @@
+name: Ansible Configuration
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["ansible/**"]
+  push:
+    branches: [main]
+    paths: ["ansible/**"]
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "host or group to limit to"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  ansible:
+    environment: ansible
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ansible
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Setup SSH key for managed hosts
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.ANSIBLE_SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          eval "$(ssh-agent -s)"
+          ssh-add ~/.ssh/id_ed25519
+
+      - name: Install Ansible & collections
+        run: |
+          pip install --quiet ansible requests proxmoxer
+          ansible-galaxy collection install -r requirements.yml
+
+      - name: Write temporary vault password file
+        run: |
+          echo "${{ secrets.ANSIBLE_VAULT_PASSWORD }}" > ~/.vault_pass
+          chmod 600 ~/.vault_pass
+
+      - name: Run Ansible Check (on Pull Requests)
+        if: github.event_name == 'pull_request'
+        env:
+          PROXMOX_TOKEN_SECRET: ${{ secrets.PROXMOX_TOKEN_SECRET }}
+        run: |
+          ansible-playbook playbooks/site.yml \
+            --vault-password-file ~/.vault_pass \
+            --check --diff
+
+      - name: Run Ansible Playbook (on push or manual dispatch)
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        env:
+          PROXMOX_TOKEN_SECRET: ${{ secrets.PROXMOX_TOKEN_SECRET }}
+        run: |
+          LIMIT_FLAG=""
+          if [ -n "${{ inputs.limit }}" ]; then
+            LIMIT_FLAG="--limit ${{ inputs.limit }}"
+          fi
+          ansible-playbook playbooks/site.yml \
+            --vault-password-file ~/.vault_pass \
+            $LIMIT_FLAG
+
+      - name: Clean up sensitive files
+        if: always()
+        run: rm -f ~/.vault_pass ~/.ssh/id_ed25519
