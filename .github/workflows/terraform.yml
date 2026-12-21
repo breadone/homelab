@@ -10,9 +10,11 @@ on:
 
 permissions:
   pull-requests: write # Needed to post plan output on PRs
+  id-token: write
 
 jobs:
   tofu:
+    environment: terraform
     runs-on: ubuntu-latest
     defaults:
       run:
