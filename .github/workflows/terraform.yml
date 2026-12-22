@@ -55,7 +55,48 @@ jobs:
           TF_VAR_proxmox_api_token: ${{ secrets.TF_VAR_PROXMOX_API_TOKEN }}
           TF_VAR_pveadmin_user: ${{ secrets.TF_VAR_PVEADMIN_USER }}
           TF_VAR_pveadmin_password: ${{ secrets.TF_VAR_PVEADMIN_PASSWORD }}
-        run: tofu plan -no-color -out=tfplan
+        run: tofu plan -no-color -out=tfplan | tee tfplan.txt
+
+      - name: Comment TF Plan on PR
+        if: github.event_name == 'pull_request' && always() # needed if a previous step fails, this runs regardless
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- opentofu-plan-comment -->';
+            let plan = fs.existsSync('tofu/tfplan.txt')
+              ? fs.readFileSync('tofu/tfplan.txt', 'utf8')
+              : 'No plan output generated (check workflow logs).';
+
+            // Keep well under GitHub's 65,536-character comment limit
+            if (plan.length > 60000) {
+              plan = plan.slice(-60000) + '\n... (truncated)';
+            }
+
+            const body = `${marker}\n#### OpenTofu Plan (${{ steps.plan.outcome }})\n\n<details><summary>Show Plan</summary>\n\n\`\`\`hcl\n${plan}\n\`\`\`\n\n</details>`;
+
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+            });
+            const existing = comments.find(c => c.body.includes(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+            }
 
       - name: OpenTofu Apply (on push to main)
         if: github.ref == 'refs/heads/main' && github.event_name == 'push'
