@@ -3,7 +3,7 @@
   become: true
   roles:
     - common
-    - edot
+    - elastic_agent
 
 - name: Configure network router server
   hosts: networkbox

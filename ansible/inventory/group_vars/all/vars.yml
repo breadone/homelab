@@ -20,5 +20,6 @@ komodo_backups_path: /opt/komodo/backups
 komodo_core_image_tag: "2"
 
 elastic_version: "9.5.4"
-elasticsearch_endpoint: "http://logbox.bx:9200" # logbox Elasticsearch IP
-elasticsearch_api_key: "{{ vault_elasticsearch_api_key }}"
+elastic_fleet_url: "https://fleet.bread.one"
+elastic_fleet_enrollment_token: "{{ vault_elastic_fleet_enrollment_token }}"
+elastic_fleet_insecure: true # Set false once Fleet uses a cert signed by your Caddy root CA
