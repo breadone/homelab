@@ -2,6 +2,19 @@
   community.general.timezone:
     name: "{{ timezone }}"
 
+- name: Set convenience aliases
+  ansible.builtin.lineinfile:
+    path: "/home/{{ ansible_user }}/.bash_aliases"
+    regexp: "^alias {{ item.name }}="
+    line: "alias {{ item.name }}='{{ item.command }}'"
+    owner: "{{ ansible_user }}"
+    group: "{{ ansible_user }}"
+    mode: "0644"
+    create: true
+  loop:
+    - { name: "ll", command: "ls -lah" }
+    - { name: "dc", command: "docker compose" }
+
 - name: Install baseline packages
   ansible.builtin.apt:
     name:
