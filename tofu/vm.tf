@@ -696,7 +696,7 @@ resource "proxmox_virtual_environment_vm" "gpubox-vm" {
 
   hostpci {
     device  = "hostpci0"
-    id      = "01:00"
+    mapping = proxmox_hardware_mapping_pci.gtx1070.name
     pcie    = true
     rombar  = true
     xvga    = false
