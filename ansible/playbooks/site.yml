@@ -1,5 +1,5 @@
 - name: Configure all Linux hosts
-  hosts: all:!proxmox_nodes # exclude pve node itself
+  hosts: all:!proxmox_nodes:!homeassistant # exclude pve node itself and HA
   become: true
   roles:
     - common
