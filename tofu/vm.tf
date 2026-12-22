@@ -148,6 +148,12 @@ resource "proxmox_virtual_environment_vm" "storagebox" {
     type = "l26"
   }
 
+  startup {
+    down_delay = -1
+    order      = 3
+    up_delay   = 60
+  }
+
   agent {
     enabled = true
     timeout = "15m"
@@ -270,7 +276,7 @@ resource "proxmox_virtual_environment_vm" "networkbox" {
   startup {
     down_delay = -1
     order      = 1
-    up_delay   = -1
+    up_delay   = 30
   }
 
   lifecycle {
@@ -393,8 +399,8 @@ resource "proxmox_virtual_environment_vm" "homeassistant" {
   }
   startup {
     down_delay = -1
-    order      = 10
-    up_delay   = -1
+    order      = 20
+    up_delay   = 30
   }
   usb {
     host    = "10c4:ea60"
@@ -407,7 +413,7 @@ resource "proxmox_virtual_environment_vm" "homeassistant" {
     usb3    = false
   }
 
-    lifecycle {
+  lifecycle {
     ignore_changes = [
       initialization,
       mac_addresses,
@@ -535,7 +541,7 @@ resource "proxmox_virtual_environment_vm" "dockerbox" {
   }
   startup {
     down_delay = -1
-    order      = 20
+    order      = 10
     up_delay   = 30
   }
   lifecycle {
@@ -549,7 +555,8 @@ resource "proxmox_virtual_environment_vm" "dockerbox" {
 resource "proxmox_virtual_environment_vm" "dockerbox-staging" {
   name      = "dockerbox-staging"
   node_name = var.node_name
-  tags = [ "docker", "staging" ]
+  on_boot   = true
+  tags      = ["docker", "staging"]
 
   agent {
     enabled = true
@@ -577,6 +584,11 @@ resource "proxmox_virtual_environment_vm" "dockerbox-staging" {
   network_device {
     bridge = "ivmbr"
     model  = "virtio"
+  }
+
+  startup {
+    order    = 30
+    up_delay = 30
   }
 
   initialization {
@@ -612,6 +624,7 @@ resource "proxmox_virtual_environment_vm" "dockerbox-staging" {
 resource "proxmox_virtual_environment_vm" "komodo_controller" {
   name      = "komodo-controller"
   node_name = "breadbox"
+  on_boot   = true
   tags      = ["prod", "komodo_core"]
 
   agent {
@@ -640,6 +653,11 @@ resource "proxmox_virtual_environment_vm" "komodo_controller" {
   network_device {
     bridge = "ivmbr"
     model  = "virtio"
+  }
+
+  startup {
+    order    = 40
+    up_delay = 30
   }
 
   initialization {
@@ -676,6 +694,7 @@ resource "proxmox_virtual_environment_vm" "komodo_controller" {
 resource "proxmox_virtual_environment_vm" "gpubox-vm" {
   name      = "gpubox-vm"
   node_name = var.node_name
+  on_boot   = true
   machine   = "q35"
   tags      = ["docker", "gpu", "prod"]
 
@@ -714,6 +733,11 @@ resource "proxmox_virtual_environment_vm" "gpubox-vm" {
   network_device {
     bridge = "ivmbr"
     model  = "virtio"
+  }
+
+  startup {
+    order    = 50
+    up_delay = 30
   }
 
   initialization {

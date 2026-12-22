@@ -149,6 +149,7 @@ resource "proxmox_virtual_environment_container" "logbox" {
     template_file_id = ""
     type             = "debian"
   }
+
 }
 
 # __generated__ by OpenTofu
@@ -248,6 +249,12 @@ resource "proxmox_virtual_environment_container" "tsbox" {
   operating_system {
     template_file_id = ""
     type             = "debian"
+  }
+
+  startup {
+    down_delay = -1
+    order      = 4
+    up_delay   = 30
   }
 }
 
