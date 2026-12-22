@@ -40,27 +40,27 @@ jobs:
 
       - name: Execute Komodo ResourceSync
         run: |
-          SYNC_NAME=$([ "${{ github.ref_name }}" = "main" ] && echo "homelab-sync" || echo "sync-staging")
-          curl -fsSL -X POST "$KOMODO_URL/execute" \
-            -H "Content-Type: application/json" \
-            -H "X-Api-Key: $KOMODO_API_KEY" \
-            -H "X-Api-Secret: $KOMODO_API_SECRET" \
-            -d "{\"type\": \"RunSync\", \"params\": {\"sync\": \"$SYNC_NAME\"}}"
+          curl -fsSL -X POST "$KOMODO_URL/execute/RunSync" \
+          -H "Content-Type: application/json" \
+          -H "X-Api-Key: $KOMODO_API_KEY" \
+          -H "X-Api-Secret: $KOMODO_API_SECRET" \
+          -d '{"sync": "iac"}'
+
 
       - name: Deploy changed stacks
         run: |
           if [ -n "${{ inputs.stack }}" ]; then
             STACKS="${{ inputs.stack }}"
           else
-            # Detect stack folder names modified in this push (stacks/<name>/...)
             STACKS=$(git diff --name-only HEAD~1 HEAD -- 'stacks/' | cut -d/ -f2 | sort -u)
           fi
 
           for stack in $STACKS; do
             echo "Deploying stack: $stack"
-            curl -fsSL -X POST "$KOMODO_URL/execute" \
+            curl -fsSL -X POST "$KOMODO_URL/execute/DeployStack" \
               -H "Content-Type: application/json" \
               -H "X-Api-Key: $KOMODO_API_KEY" \
               -H "X-Api-Secret: $KOMODO_API_SECRET" \
-              -d "{\"type\": \"DeployStack\", \"params\": {\"stack\": \"$stack\"}}" || true
+              -d "{\"stack\": \"$stack\"}"
           done
+
