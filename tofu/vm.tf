@@ -83,7 +83,7 @@ resource "proxmox_virtual_environment_vm" "storagebox" {
     queues            = 0
     replicate         = true
     serial            = ""
-    size              = 8
+    size              = 32
     ssd               = true
   }
   disk {

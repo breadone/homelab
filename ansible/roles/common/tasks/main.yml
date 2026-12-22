@@ -14,6 +14,7 @@
       - neovim
       - rsyslog
       - rsync
+      - cloud-guest-utils
     state: present
     update_cache: true
 
