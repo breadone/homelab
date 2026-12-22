@@ -9,7 +9,7 @@
 - name: Configure Komodo Core environment
   ansible.builtin.template:
     src: core.env.j2
-    dest: /opt/komodo/core.env
+    dest: /opt/komodo/.env
     owner: 1000
     group: 1000
     mode: "0600"
@@ -37,6 +37,6 @@
     files:
       - compose.yaml
     env_files:
-      - core.env
+      - .env
     state: present
     pull: always
