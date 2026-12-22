@@ -1,8 +1,9 @@
 - name: Configure all Linux hosts
-  hosts: all
+  hosts: all:!proxmox_nodes # exclude pve node itself
   become: true
   roles:
     - common
+    - edot
 
 - name: Configure network router server
   hosts: networkbox

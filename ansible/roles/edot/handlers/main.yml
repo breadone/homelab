@@ -1,0 +1,4 @@
+- name: Restart edot-collector
+  ansible.builtin.systemd:
+    name: edot-collector
+    state: restarted

@@ -1,0 +1,67 @@
+- name: Check if EDOT otelcol binary is already installed
+  ansible.builtin.stat:
+    path: /usr/share/elastic-agent/bin/elastic-agent
+  register: edot_otelcol_bin
+
+- name: Download Elastic Agent package (bundles EDOT otelcol)
+  ansible.builtin.get_url:
+    url: "https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-{{ elastic_version }}-amd64.deb"
+    dest: "/tmp/elastic-agent-{{ elastic_version }}-amd64.deb"
+    mode: "0644"
+  when: not edot_otelcol_bin.stat.exists
+
+- name: Install package to unpack otelcol binary
+  ansible.builtin.apt:
+    deb: "/tmp/elastic-agent-{{ elastic_version }}-amd64.deb"
+  when: not edot_otelcol_bin.stat.exists
+
+- name: Remove downloaded .deb installer
+  ansible.builtin.file:
+    path: "/tmp/elastic-agent-{{ elastic_version }}-amd64.deb"
+    state: absent
+
+- name: Disable default elastic-agent supervisor service
+  ansible.builtin.service:
+    name: elastic-agent
+    state: stopped
+    enabled: false
+
+- name: Ensure /etc/edot-collector directory exists
+  ansible.builtin.file:
+    path: /etc/edot-collector
+    state: directory
+    mode: "0755"
+
+- name: Template EDOT Collector configuration
+  ansible.builtin.template:
+    src: otel.yml.j2
+    dest: /etc/edot-collector/otel.yml
+    mode: "0600"
+  notify: Restart edot-collector
+
+- name: Create systemd unit for standalone EDOT Collector
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/edot-collector.service
+    mode: "0644"
+    content: |
+      [Unit]
+      Description=Elastic Distribution of OpenTelemetry Collector
+      After=network-online.target
+      Wants=network-online.target
+
+      [Service]
+      Type=simple
+      ExecStart=/usr/share/elastic-agent/bin/elastic-agent otel --config /etc/edot-collector/otel.yml
+      Restart=always
+      RestartSec=5s
+
+      [Install]
+      WantedBy=multi-user.target
+  notify: Restart edot-collector
+
+- name: Ensure edot-collector service is enabled and running
+  ansible.builtin.systemd:
+    name: edot-collector
+    daemon_reload: true
+    state: started
+    enabled: true
