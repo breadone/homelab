@@ -12,7 +12,7 @@
     mode: "0755"
     owner: root
     group: root
-  
+
 - name: Install nftables configuration
   ansible.builtin.template:
     src: nftables.conf
@@ -20,9 +20,9 @@
     mode: "0644"
     owner: root
     group: root
-  
+
 - name: Enable nftables
   ansible.builtin.service:
     name: nftables
-    state: reload
+    state: reloaded
     enabled: true
