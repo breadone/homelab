@@ -4,11 +4,11 @@ nfs_server: storagebox.bx # storagebox IP on ivmbr
 ssh_authorized_keys:
   - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOJrGnU9yqE+cHU1xH4ijsvcjhSev10gCCDXs8lNlk7G"
 
-komodo_core_address: "http://192.168.213.6:9120" # todo: replace with domain
+komodo_core_address: "https://komodo.bread.one"
 komodo_onboarding_key: "{{ vault_komodo_onboarding_key }}"
 komodo_periphery_port: 8120
 
-komodo_host: "http://192.168.213.6:9120"
+komodo_host: "https://komodo.bread.one"
 komodo_title: "Homelab Komodo"
 komodo_database_username: admin
 komodo_database_password: "{{ vault_komodo_db_password }}"
