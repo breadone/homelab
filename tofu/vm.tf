@@ -402,7 +402,7 @@ resource "proxmox_virtual_environment_vm" "homeassistant" {
     usb3    = false
   }
   usb {
-    host    = "8087:0a2a"
+    host    = "8087:0032"
     mapping = ""
     usb3    = false
   }
