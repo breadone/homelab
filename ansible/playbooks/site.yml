@@ -30,3 +30,9 @@
   roles:
     - docker
     - komodo_periphery
+
+- name: Configure GPU nodes
+  hosts: tag_gpu
+  become: true
+  roles:
+    - nvidia
