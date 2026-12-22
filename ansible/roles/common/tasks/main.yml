@@ -12,6 +12,7 @@
       - qemu-guest-agent
       - ca-certificates
       - neovim
+      - rsyslog
     state: present
     update_cache: true
 

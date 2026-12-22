@@ -1,8 +1,9 @@
 - name: Configure all Linux hosts
-  hosts: all
+  hosts: all:!proxmox_nodes:!homeassistant # exclude pve node itself and HA
   become: true
   roles:
     - common
+    - elastic_agent
 
 - name: Configure network router server
   hosts: networkbox

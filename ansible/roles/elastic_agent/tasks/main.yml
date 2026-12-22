@@ -1,0 +1,42 @@
+- name: Check if Elastic Agent is already installed
+  ansible.builtin.stat:
+    path: /usr/bin/elastic-agent
+  register: elastic_agent_bin
+
+- name: Download Elastic Agent .deb package
+  ansible.builtin.get_url:
+    url: "https://artifacts.elastic.co/downloads/beats/elastic-agent/elastic-agent-{{ elastic_version }}-amd64.deb"
+    dest: "/tmp/elastic-agent-{{ elastic_version }}-amd64.deb"
+    mode: "0644"
+  when: not elastic_agent_bin.stat.exists
+
+- name: Install Elastic Agent package
+  ansible.builtin.apt:
+    deb: "/tmp/elastic-agent-{{ elastic_version }}-amd64.deb"
+  when: not elastic_agent_bin.stat.exists
+
+- name: Remove downloaded .deb installer
+  ansible.builtin.file:
+    path: "/tmp/elastic-agent-{{ elastic_version }}-amd64.deb"
+    state: absent
+
+- name: Check if Elastic Agent is already enrolled in Fleet
+  ansible.builtin.stat:
+    path: /opt/Elastic/Agent/fleet.enc
+  register: elastic_agent_fleet_enrolled
+
+- name: Enroll Elastic Agent into Fleet
+  ansible.builtin.command: >
+    elastic-agent enroll
+    --url={{ elastic_fleet_url }}
+    --enrollment-token={{ elastic_fleet_enrollment_token }}
+    {{ '--insecure' if elastic_fleet_insecure | default(false) else '' }}
+    --force
+  # no_log: true
+  when: not elastic_agent_fleet_enrolled.stat.exists
+
+- name: Ensure elastic-agent systemd service is enabled and running
+  ansible.builtin.service:
+    name: elastic-agent
+    state: started
+    enabled: true

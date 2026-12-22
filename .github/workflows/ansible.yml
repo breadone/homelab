@@ -4,9 +4,6 @@ on:
   pull_request:
     branches: [main]
     paths: ["ansible/**"]
-  push:
-    branches: [main]
-    paths: ["ansible/**"]
   workflow_dispatch:
     inputs:
       limit:
@@ -16,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   ansible:
