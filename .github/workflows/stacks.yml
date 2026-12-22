@@ -1,0 +1,65 @@
+name: Komodo GitOps Deploy
+
+on:
+  push:
+    branches: [main, env-staging]
+    paths:
+      - "komodo/**"
+      - "stacks/**"
+  workflow_dispatch:
+    inputs:
+      stack:
+        description: "Stack name to deploy (e.g. jellyfin)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      KOMODO_URL: ${{ vars.KOMODO_HOST }}
+      KOMODO_API_KEY: ${{ secrets.KOMODO_API_KEY }}
+      KOMODO_API_SECRET: ${{ secrets.KOMODO_API_SECRET }}
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Connect to Tailscale
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+
+      - name: Execute Komodo ResourceSync
+        run: |
+          SYNC_NAME=$([ "${{ github.ref_name }}" = "main" ] && echo "homelab-sync" || echo "sync-staging")
+          curl -fsSL -X POST "$KOMODO_URL/execute" \
+            -H "Content-Type: application/json" \
+            -H "X-Api-Key: $KOMODO_API_KEY" \
+            -H "X-Api-Secret: $KOMODO_API_SECRET" \
+            -d "{\"type\": \"RunSync\", \"params\": {\"sync\": \"$SYNC_NAME\"}}"
+
+      - name: Deploy changed stacks
+        run: |
+          if [ -n "${{ inputs.stack }}" ]; then
+            STACKS="${{ inputs.stack }}"
+          else
+            # Detect stack folder names modified in this push (stacks/<name>/...)
+            STACKS=$(git diff --name-only HEAD~1 HEAD -- 'stacks/' | cut -d/ -f2 | sort -u)
+          fi
+
+          for stack in $STACKS; do
+            echo "Deploying stack: $stack"
+            curl -fsSL -X POST "$KOMODO_URL/execute" \
+              -H "Content-Type: application/json" \
+              -H "X-Api-Key: $KOMODO_API_KEY" \
+              -H "X-Api-Secret: $KOMODO_API_SECRET" \
+              -d "{\"type\": \"DeployStack\", \"params\": {\"stack\": \"$stack\"}}" || true
+          done
