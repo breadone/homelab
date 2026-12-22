@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   deploy:
+    environment: stacks
     runs-on: ubuntu-latest
     env:
       KOMODO_URL: ${{ vars.KOMODO_HOST }}
