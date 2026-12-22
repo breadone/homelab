@@ -1,5 +1,5 @@
 nfs_mounts:
-  - src: "{{ nfs_server }}:/srv/nfs/media"
+  - src: "{{ nfs_server }}:/ext/media"
     path: /mnt/nfs/media
     opts: rw,noatime,_netdev
 
