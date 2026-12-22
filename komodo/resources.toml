@@ -23,3 +23,15 @@ config.file_paths = ["compose.yml"]
 config.auto_pull = true
 config.webhook_enabled = true
 config.destroy_before_deploy = false
+
+[[stack]]
+name = "frigate"
+tags = ["prod"]
+# deploy = true
+config.server = "gpubox-vm"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/frigate"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false
