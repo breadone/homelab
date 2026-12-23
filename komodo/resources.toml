@@ -174,6 +174,46 @@ SSO_CLIENT_SECRET=[[VW_OIDC_CLIENT_SECRET]]
 """
 
 [[stack]]
+name = "bookstack"
+tags = ["prod"]
+deploy = true
+config.poll_for_updates = true
+config.server = "dockerbox-prod"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/bookstack"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false
+config.environment="""
+PUID=1000
+PGID=1000
+TZ=Pacific/Auckland
+APP_URL=https://wiki.bread.one
+APP_PROXIES=192.168.213.0/24
+APP_KEY=[[BOOKSTACK_APP_KEY]]
+DB_HOST=mariadb
+DB_PORT=3306
+DB_DATABASE=bookstack
+DB_USERNAME=bookstack
+DB_PASSWORD=[[BOOKSTACK_DB_PASSWD]]
+AUTH_METHOD=oidc
+AUTH_AUTO_INITIATE=false
+OIDC_NAME=PocketID
+OIDC_DISPLAY_NAME_CLAIMS=name
+OIDC_CLIENT_ID=[[BOOKSTACK_OIDC_CLIENT_ID]]
+OIDC_CLIENT_SECRET=[[BOOKSTACK_OIDC_CLIENT_SECRET]]
+OIDC_ISSUER=https://auth.bread.one
+OIDC_END_SESSION_ENDPOINT=false
+OIDC_FETCH_AVATAR=true
+OIDC_ISSUER_DISCOVER=true
+MYSQL_ROOT_PASSWORD=[[BOOKSTACK_MYSQL_ROOT_PASSWD]]
+MYSQL_DATABASE=bookstack
+MYSQL_USER=bookstack
+MYSQL_PASSWORD=[[BOOKSTACK_MYSQL_PASSWD]]
+"""
+
+[[stack]]
 name = "dawarich"
 tags = ["prod"]
 deploy = true
@@ -185,7 +225,7 @@ config.run_directory = "stacks/dawarich"
 config.file_paths = ["compose.yml"]
 config.auto_pull = true
 config.destroy_before_deploy = false
-config.environment="""
+config.environment = """
 RAILS_ENV=production
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=[[DAWARICH_POSTGRES_PASSWORD]]

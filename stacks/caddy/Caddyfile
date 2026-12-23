@@ -69,6 +69,8 @@ import rp trek trek 3000	# Trek
 
 import rp vw vaultwarden 80
 
+import rp wiki bookstack 80
+
 # ---------------------------------------------------------------------------------------------
 
 import rp sonarr sonarr 8989
