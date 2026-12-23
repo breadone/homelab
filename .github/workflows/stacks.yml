@@ -7,6 +7,11 @@ on:
       - "komodo/**"
       - "stacks/**"
   workflow_dispatch:
+    inputs:
+      stack:
+        description: "Stack name to deploy (e.g. jellyfin)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -21,6 +26,11 @@ jobs:
       KOMODO_API_SECRET: ${{ secrets.KOMODO_API_SECRET }}
 
     steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Connect to Tailscale
         uses: tailscale/github-action@v4
         with:
@@ -31,7 +41,29 @@ jobs:
       - name: Execute Komodo ResourceSync
         run: |
           curl -fsSL -X POST "$KOMODO_URL/execute/RunSync" \
-            -H "Content-Type: application/json" \
-            -H "X-Api-Key: $KOMODO_API_KEY" \
-            -H "X-Api-Secret: $KOMODO_API_SECRET" \
-            -d '{"sync": "iac"}'
+          -H "Content-Type: application/json" \
+          -H "X-Api-Key: $KOMODO_API_KEY" \
+          -H "X-Api-Secret: $KOMODO_API_SECRET" \
+          -d '{"sync": "iac"}'
+
+
+      - name: Deploy changed stacks
+        run: |
+          if [ -n "${{ inputs.stack }}" ]; then
+            STACKS="${{ inputs.stack }}"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            # Only target modified files, newly added stacks (A) are deployed by RunSync
+            STACKS=$(git diff --name-only --diff-filter=M "${{ github.event.before }}" "${{ github.sha }}" -- 'stacks/' | cut -d/ -f2 | sort -u)
+          else
+            STACKS=""
+          fi
+
+          for stack in $STACKS; do
+            echo "Deploying stack: $stack"
+            curl -fsSL -X POST "$KOMODO_URL/execute/DeployStack" \
+              -H "Content-Type: application/json" \
+              -H "X-Api-Key: $KOMODO_API_KEY" \
+              -H "X-Api-Secret: $KOMODO_API_SECRET" \
+              -d "{\"stack\": \"$stack\"}"
+          done
+
