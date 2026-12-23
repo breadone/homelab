@@ -7,6 +7,7 @@ services:
     #   - "5230:5230"
     volumes:
       - /opt/db/memos/data:/var/opt/memos
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
     environment:
       MEMOS_PORT: 5230
       MEMOS_DRIVER: sqlite
