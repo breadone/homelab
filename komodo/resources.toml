@@ -1,7 +1,7 @@
 [[stack]]
 name = "openspeedtest"
-tags = ["staging"]
-config.server = "dockerbox-staging"
+tags = ["prod"]
+config.server = "dockerbox-prod"
 config.repo = "breadone/homelab"
 config.branch = "env-staging"
 config.run_directory = "stacks/openspeedtest"
