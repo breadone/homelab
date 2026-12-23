@@ -1,0 +1,36 @@
+services:
+  trek:
+    image: mauriceboe/trek:5
+    container_name: trek
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+    tmpfs:
+      - /tmp:noexec,nosuid,size=64m
+#   ports:
+#     - "3000:3000"
+    env_file: .env
+    volumes:
+      - /opt/db/trek/data:/app/data
+      - /opt/db/trek/uploads:/app/uploads
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    networks:
+      - bx
+
+networks:
+  bx:
+    external: true
+    name: bx

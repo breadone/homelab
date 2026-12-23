@@ -96,6 +96,30 @@ DB_DATABASE_NAME=immich
 """
 
 [[stack]]
+name = "trek"
+tags = ["prod"]
+deploy = true
+config.poll_for_updates = true
+config.server = "dockerbox-prod"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/trek"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false
+config.environment="""
+ NODE_ENV=production
+ NODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt
+ PORT=3000
+ ENCRYPTION_KEY=[[TREK_ENCRYPTION_KEY]]
+ ALLOW_INTERNAL_NETWORK=true
+ TZ=Pacific/Auckland
+ LOG_LEVEL=info
+ APP_URL=https://trek.bread.one
+ TRUST_PROXY=1
+"""
+
+[[stack]]
 name = "dawarich"
 tags = ["prod"]
 deploy = true
