@@ -3,6 +3,10 @@ nfs_mounts:
     path: /mnt/nfs/media
     opts: rw,noatime,_netdev
 
+  - src: "{{ nfs_server }}:/ext/Pictures"
+    path: /mnt/nfs/pictures
+    opts: rw,noatime,_netdev
+
   - src: "{{ nfs_server }}:/srv/nfs/prod/appdata"
     path: /mnt/nfs/appdata
     opts: rw,noatime,_netdev
