@@ -1,0 +1,18 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - /opt/db/vaultwarden/vw-data/:/data/
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+#   ports:
+#     - 127.0.0.1:8000:80
+    networks:
+      - bx
+
+networks:
+  bx:
+    external: true
+    name: bx

@@ -153,6 +153,27 @@ config.environment="""
 """
 
 [[stack]]
+name = "vaultwarden"
+tags = ["prod"]
+deploy = true
+config.poll_for_updates = true
+config.server = "dockerbox-prod"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/vaultwarden"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false
+config.environment="""
+DOMAIN="https://vw.bread.one"
+SSO_ENABLED=true
+#SSO_ONLY=true
+SSO_AUTHORITY="https://auth.bread.one"
+SSO_CLIENT_ID=[[VW_OIDC_CLIENT_ID]]
+SSO_CLIENT_SECRET=[[VW_OIDC_CLIENT_SECRET]]
+"""
+
+[[stack]]
 name = "dawarich"
 tags = ["prod"]
 deploy = true
