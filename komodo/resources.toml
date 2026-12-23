@@ -75,6 +75,27 @@ TRUST_PROXY=true
 """
 
 [[stack]]
+name = "immich"
+tags = ["prod"]
+deploy = true
+config.poll_for_updates = true
+config.server = "dockerbox-prod"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/immich"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false
+config.environment="""
+UPLOAD_LOCATION=/mnt/nfs/pictures/IMMICH
+DB_DATA_LOCATION=/opt/db/immich/postgres
+TZ=Pacific/Auckland
+DB_PASSWORD=[[IMMICH_DB_PASSWORD]]
+DB_USERNAME=postgres
+DB_DATABASE_NAME=immich
+"""
+
+[[stack]]
 name = "dawarich"
 tags = ["prod"]
 deploy = true
