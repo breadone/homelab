@@ -82,3 +82,21 @@
     opts: "{{ item.opts }}"
     state: mounted
   loop: "{{ nfs_mounts | default([]) }}"
+
+- name: Install zstd for compressed backups
+  ansible.builtin.apt:
+    name: zstd
+    state: present
+
+- name: Install /opt/db backup script
+  ansible.builtin.copy:
+    src: dbdump.sh
+    dest: /usr/local/bin/dbdump.sh
+    mode: "0755"
+
+- name: Schedule daily /opt/db backup at 03:00
+  ansible.builtin.cron:
+    name: "Backup /opt/db to NFS"
+    minute: "0"
+    hour: "3"
+    job: "/usr/local/bin/dbdump.sh >> /var/log/dbdump.log 2>&1"

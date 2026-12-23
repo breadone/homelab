@@ -28,6 +28,7 @@
       - rsyslog
       - rsync
       - cloud-guest-utils
+      - cron
     state: present
     update_cache: true
 
