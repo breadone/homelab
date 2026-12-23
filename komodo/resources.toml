@@ -13,6 +13,7 @@ config.destroy_before_deploy = false
 
 [[stack]]
 name = "jellyfin"
+poll_for_updates = true
 tags = ["prod"]
 deploy = true
 config.server = "gpubox-vm"
@@ -27,6 +28,7 @@ config.destroy_before_deploy = false
 [[stack]]
 name = "frigate"
 tags = ["prod"]
+poll_for_updates = true
 # deploy = true
 config.server = "gpubox-vm"
 config.repo = "breadone/homelab"
@@ -35,3 +37,6 @@ config.run_directory = "stacks/frigate"
 config.file_paths = ["compose.yml"]
 config.auto_pull = true
 config.destroy_before_deploy = false
+config.environment="""
+FRIGATE_RTSP_PASSWORD = [[FRIGATE_RTSP_PASSWORD]]
+"""
