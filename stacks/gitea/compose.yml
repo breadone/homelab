@@ -1,0 +1,43 @@
+networks:
+  bx:
+    external: true
+    name: bx
+
+services:
+  gitea:
+    image: docker.gitea.com/gitea:latest
+    container_name: gitea
+    environment:
+      - USER_UID=1022
+      - USER_GID=1022
+      - GITEA__database__DB_TYPE=postgres
+      - GITEA__database__HOST=db:5432
+      - GITEA__database__NAME=gitea
+      - GITEA__database__USER=bread
+      - GITEA__database__PASSWD=${GITEA_DB_PASSWD}
+    restart: always
+    networks:
+      - bx
+    volumes:
+      - /opt/db/gitea/data:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+    ports:
+#     - "5000:3000"
+      - "127.0.0.1:222:22"
+    depends_on:
+      - db
+
+  db:
+    image: docker.io/library/postgres:14
+    container_name: gitea_db
+    restart: always
+    environment:
+      - POSTGRES_USER=bread
+      - POSTGRES_PASSWORD=${GITEA_DB_PASSWD}
+      - POSTGRES_DB=gitea
+    networks:
+      - bx
+    volumes:
+      - /opt/db/gitea/postgres:/var/lib/postgresql/data

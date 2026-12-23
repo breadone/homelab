@@ -96,6 +96,22 @@ DB_DATABASE_NAME=immich
 """
 
 [[stack]]
+name = "gitea"
+tags = ["prod"]
+deploy = true
+config.poll_for_updates = true
+config.server = "dockerbox-prod"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/gitea"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false
+config.environment="""
+GITEA_DB_PASSWD=[[GITEA_DB_PASSWD]]
+"""
+
+[[stack]]
 name = "arr"
 tags = ["prod"]
 deploy = true
