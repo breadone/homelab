@@ -1,0 +1,19 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - /mnt/nfs/appdata/caddy/data:/data
+      - /mnt/nfs/appdata/caddy/config:/config
+    networks:
+      - bx
+
+networks:
+  bx:
+    external: true
