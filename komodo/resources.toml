@@ -57,6 +57,24 @@ FRIGATE_RTSP_PASSWORD = [[FRIGATE_RTSP_PASSWORD]]
 """
 
 [[stack]]
+name = "pocketid"
+tags = ["prod"]
+deploy = true
+config.poll_for_updates = true
+config.server = "dockerbox-prod"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/pocketid"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false
+config.environment="""
+APP_URL=https://auth.bread.one
+ENCRYPTION_KEY=[[POCKETID_ENCRYPTION_KEY]]
+TRUST_PROXY=true
+"""
+
+[[stack]]
 name = "dawarich"
 tags = ["prod"]
 deploy = true
