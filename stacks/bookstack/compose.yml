@@ -27,8 +27,8 @@ services:
       - OIDC_FETCH_AVATAR=${OIDC_FETCH_AVATAR}
       - OIDC_ISSUER_DISCOVER=${OIDC_ISSUER_DISCOVER}
     volumes:
-      - ./data:/config
-      - /home/bread/ca.crt:/etc/ssl/certs/ca-certificates.crt:ro
+      - /opt/db/bookstack/data:/config
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
     #   ports:
     #     - 6875:80
     restart: unless-stopped
@@ -48,7 +48,7 @@ services:
       - MYSQL_USER=${MYSQL_USER}
       - MYSQL_PASSWORD=${MYSQL_PASSWORD}
     volumes:
-      - ./db:/config
+      - /opt/db/bookstack/db:/config
 
     # ports:
     #   - 3306:3306
