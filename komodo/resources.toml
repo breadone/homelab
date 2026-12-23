@@ -23,7 +23,7 @@ config.run_directory = "stacks/caddy"
 config.file_paths = ["compose.yml"]
 config.auto_pull = true
 config.webhook_enabled = true
-config.destroy_before_deploy = false
+config.destroy_before_deploy = true
 
 
 [[stack]]
@@ -172,6 +172,19 @@ SSO_AUTHORITY="https://auth.bread.one"
 SSO_CLIENT_ID=[[VW_OIDC_CLIENT_ID]]
 SSO_CLIENT_SECRET=[[VW_OIDC_CLIENT_SECRET]]
 """
+
+[[stack]]
+name = "memos"
+tags = ["prod"]
+deploy = true
+config.poll_for_updates = true
+config.server = "dockerbox-prod"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/memos"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false
 
 [[stack]]
 name = "bookstack"

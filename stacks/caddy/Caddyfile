@@ -52,6 +52,8 @@ import rp immich immich-server 2283
 
 import rp komodo 192.168.213.6 9120
 
+import rp memos memos 5230
+
 #import rp music navidrome 4533	# Music Assistant
 
 import rp photos storagebox.bx 3923	# Copyparty
