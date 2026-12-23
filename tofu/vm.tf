@@ -725,7 +725,7 @@ resource "proxmox_virtual_environment_vm" "gpubox-vm" {
     datastore_id = "local-lvm"
     file_id      = proxmox_virtual_environment_download_file.debian_13_cloudimg.id
     interface    = "scsi0"
-    size         = 32
+    size         = 48
     discard      = "on"
     ssd          = true
   }
