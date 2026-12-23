@@ -19,19 +19,19 @@ fi
 
 mkdir -p "$HOST_DIR"
 
-# Capture currently running containers (excluding periphery so Komodo stays connected)
-RUNNING_CONTAINERS=$(docker ps --format '{{.Names}}' | grep -v '^periphery$' || true)
+# Capture all currently running container IDs
+RUNNING_CONTAINERS=$(docker ps -q)
 
 cleanup() {
   if [ -n "$RUNNING_CONTAINERS" ]; then
     echo "Starting containers back up..."
-    echo "$RUNNING_CONTAINERS" | xargs -r docker start >/dev/null
+    echo "$RUNNING_CONTAINERS" | xargs -r docker start >/dev/null || true
   fi
 }
 trap cleanup EXIT
 
 if [ -n "$RUNNING_CONTAINERS" ]; then
-  echo "Stopping containers for clean backup..."
+  echo "Stopping all running containers..."
   echo "$RUNNING_CONTAINERS" | xargs -r docker stop -t 30 >/dev/null
 fi
 
