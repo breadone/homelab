@@ -25,6 +25,21 @@ config.auto_pull = true
 config.webhook_enabled = true
 config.destroy_before_deploy = true
 
+[[stack]]
+name = "immich-ml"
+tags = ["prod"]
+deploy = true
+config.poll_for_updates = true
+config.server = "gpubox-vm"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/immich-ml"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false
+config.environment="""
+IMMICH_VERSION=release
+"""
 
 [[stack]]
 name = "jellyfin"
