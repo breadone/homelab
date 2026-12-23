@@ -1,0 +1,116 @@
+*.bread.one {
+	tls internal
+	respond "No site here"
+}
+
+(ip) {
+	{args.0}.bread.one {
+                tls internal
+                reverse_proxy 192.168.213.{args.1}:{args.2}
+        }
+}
+
+(rp) {
+	{args.0}.bread.one {
+		tls internal
+		reverse_proxy {args.1}:{args.2}
+	}
+	# eg import docker git gitea 3000 (subdomain, container/ip, port)
+}
+
+(rps) {
+	{args.0}.bread.one {
+		tls internal
+		reverse_proxy https://{args.1}:{args.2} {
+			transport http {
+				tls_insecure_skip_verify
+			}
+		}
+	}
+}
+
+# ---------------------------------------------------------------------------------------------
+
+import rp auth pocket-id 1411	# PocketID
+
+import rp dawarich dawarich_app 3000
+
+import rp dc copyparty-dc 3923	# copyparty
+
+import ip dns 2 5380	# Technitium
+
+import rp elastic logbox.bx 5601
+import rp kb logbox.bx 5601
+
+import rp git gitea 3000	# Gitea
+
+import rp gist opengist 6157	# Opengist
+
+import rp grocy grocy 80	# Grocy
+
+import rp immich immich-server 2283
+
+import rp komodo 192.168.213.6 9120
+
+#import rp music navidrome 4533	# Music Assistant
+
+import rp photos storagebox.bx 3923	# Copyparty
+
+import rp search degoog 4444	# Degoog
+import rp mcpsearch degoog-mcp 4443	# Degoog MCP
+
+import rp speedtest speedtest 3000	# Openspeedtest
+
+import rp home 192.168.88.80 8123	# Home Assistant
+
+import rp jf gpubox-vm.bx 8096	# Jellyfin
+
+import rp trek trek 3000	# Trek
+
+import rp vw vaultwarden 80
+
+# ---------------------------------------------------------------------------------------------
+
+import rp sonarr sonarr 8989
+
+import rp radarr radarr 7878
+
+import rp nzb nzbget 6789
+
+import rp qbt qbt 8080
+
+# ---------------------------------------------------------------------------------------------
+
+bx.bread.one {
+	reverse_proxy https://192.168.88.5:8006 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+frigate.bread.one {
+        reverse_proxy https://gpubox-vm.bx:8971 {
+                transport http {
+                        tls_insecure_skip_verify
+                }
+        }
+}
+
+fleet.bread.one {
+	reverse_proxy https://logbox.bx:8220 {
+		transport http {
+		    tls_insecure_skip_verify
+		}
+		header_up Host {upstream_hostport}
+		header_up X-Forwarded-Proto https
+    }
+}
+
+pipbs.bread.one {
+        reverse_proxy https://192.168.88.245:8007 {
+                transport http {
+                        tls_insecure_skip_verify
+                }
+        }
+}

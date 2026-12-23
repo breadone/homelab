@@ -52,6 +52,11 @@
     groups: docker
     append: true
 
+- name: Ensure external bx Docker network exists
+  community.docker.docker_network:
+    name: bx
+    state: present
+
 # only rlly needed in the docker servers
 - name: Ensure local NVMe database directory exists
   ansible.builtin.file:

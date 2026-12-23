@@ -12,6 +12,22 @@ config.webhook_enabled = true
 config.destroy_before_deploy = false
 
 [[stack]]
+name = "caddy"
+tags = ["prod"]
+poll_for_updates = true
+config.recreate = "Always"
+deploy = true
+config.server = "dockerbox-prod"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/caddy"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.webhook_enabled = true
+config.destroy_before_deploy = false
+
+
+[[stack]]
 name = "jellyfin"
 poll_for_updates = true
 tags = ["prod"]
