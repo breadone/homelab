@@ -1,0 +1,31 @@
+name: Infrastructure Deployment
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tofu/**"
+      - "ansible/**"
+      - "komodo/**"
+      - "stacks/**"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+jobs:
+  terraform:
+    uses: ./.github/workflows/terraform.yml
+    secrets: inherit
+
+  ansible:
+    needs: terraform
+    uses: ./.github/workflows/ansible.yml
+    secrets: inherit
+
+  komodo:
+    needs: ansible
+    uses: ./.github/workflows/stacks.yml
+    secrets: inherit
