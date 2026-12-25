@@ -31,6 +31,8 @@
 
 # ---------------------------------------------------------------------------------------------
 
+import rp ai gpubox-vm.bx 3000 # openwebui
+
 import rp auth pocket-id 1411	# PocketID
 
 import rp dawarich dawarich_app 3000
