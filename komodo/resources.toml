@@ -53,6 +53,24 @@ config.run_directory = "stacks/ollama"
 config.file_paths = ["compose.yml"]
 config.auto_pull = true
 config.destroy_before_deploy = false
+config.environment="""
+OLLAMA_HOST=0.0.0.0:11434
+OLLAMA_CONTEXT_LENGTH=8192
+OLLAMA_KEEP_ALIVE=5m
+OLLAMA_MAX_LOADED_MODELS=1
+
+OLLAMA_BASE_URL=http://ollama:11434
+WEBUI_URL=https://ai.bread.one
+ENABLE_OAUTH=true
+ENABLE_OAUTH_SIGNUP=true
+OAUTH_MERGE_ACCOUNTS_BY_EMAIL=true
+OAUTH_UPDATE_PICTURE_ON_LOGIN=true
+OAUTH_CLIENT_ID=[[OWUI_OIDC_CLIENT_ID]]
+OAUTH_CLIENT_SECRET=[[OWUI_OIDC_CLIENT_SECRET]]
+OPENID_PROVIDER_URL=https://auth.bread.one/.well-known/openid-configuration
+OAUTH_PROVIDER_NAME=PocketID
+SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+"""
 
 
 [[stack]]

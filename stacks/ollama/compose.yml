@@ -8,12 +8,7 @@ services:
     volumes:
       - /opt/tmp/ollama/ollama_data:/root/.ollama
       - ./modelfiles:/modelfiles:ro
-    environment:
-      - OLLAMA_HOST=0.0.0.0:11434
-      - OLLAMA_CONTEXT_LENGTH=8192
-      - OLLAMA_KEEP_ALIVE=5m
-      - OLLAMA_MAX_LOADED_MODELS=1
-      # - OLLAMA_FLASH_ATTENTION=1
+    env_file: .env
     deploy:
       resources:
         reservations:
@@ -30,7 +25,7 @@ services:
       - "3000:8080"
     volumes:
       - /opt/db/openwebui/openwebui_data:/app/backend/data
-    environment:
-      - OLLAMA_BASE_URL=http://ollama:11434
+      - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+    env_file: .env
     depends_on:
       - ollama
