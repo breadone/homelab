@@ -1,44 +1,24 @@
-# Homelab Infrastructure as Code
+# Homelab IaC
 
-Declarative infrastructure, configuration management, and GitOps application delivery for my Proxmox homelab (`breadbox`).
+Source of truth repo for my homelab, composed in three sections: infrastructure provisioning with Terraform (OpenTofu), OS-level configuration with Ansible, and Docker stack management with Komodo.
 
 ## Architecture
 
-The stack is split into three layers so infrastructure changes, base OS configuration, and container deployments can move at their own pace:
+1. Terraform (OpenTofu)\
+Manages all VMs, LXCs, network bridges, and various other hardware peripherals in the physical server. Managed through the `tofu/` folder, the terraform workflow runs whenever the `tofu` folder changes.
 
-1. **Provisioning (`tofu/`) — OpenTofu (Terraform)**
-   - Manages Proxmox VMs, LXC containers, Linux network bridges (`vmbr0`, `ivmbr`), cloud-init snippets, and base Debian 13 images via the `bpg/proxmox` provider.
-   - Remote state is stored in Amazon S3 with native S3 lockfiles (`use_lockfile = true`) and OpenTofu client-side AES-GCM encryption.
-2. **Configuration Management (`ansible/`) — Ansible**
-   - Discovers hosts dynamically from Proxmox tags and resolves guest IPs via `qemu-guest-agent`.
-   - Configures baseline OS settings, SSH keys, NFS mounts from the centralised storage server, Docker Engine, Komodo Core, and outbound Komodo Periphery agents.
-   - Secrets are encrypted at rest with `ansible-vault`.
-3. **Application GitOps (`komodo/` & `stacks/`) — Komodo**
-   - **Komodo Core** runs on a dedicated controller VM backed by FerretDB and PostgreSQL.
-   - **Komodo Periphery** runs natively on Docker hosts and dials out to Core using PKI key pinning.
-   - Stacks follow a branch promotion workflow: changes land on `env-staging` first before merging to `main`.
+2. Ansible\
+Handles OS level configuration including installing a baseline set of packages, CA certificate and SSH key management, as well as role-specific tasks such as CUDA setup, Docker installation, nftables configuration, and more. No on-push workflow exists as it can be potentially dangerous, the ansible action will only run on manual workflow dispatch.
 
-## Storage & Backup Strategy
+3. Komodo\
+Komodo is an open-source Docker management plane. The functionality that benefits the homelab the most is the declarative Resource Sync, which reads a toml file from a Git repository that defines the stacks' configuration. The `stacks` workflow runs whenever the `stacks` folder changes, executing a resource sync on Komodo which syncs any new changes from Git.
 
-- **Stateful bulk data & app configs** live on centralized NFS shares served by `storagebox`.
-- **Databases & search indices** (PostgreSQL, FerretDB, Elasticsearch) run on local NVMe storage inside each VM to avoid NFS locking/fsync issues, with scheduled dumps written back to the NFS share.
-- Because compute VMs and LXCs are reproducible from code, backups focus on `storagebox` and core stateful appliances (`homeassistant`, `networkbox`).
+## CI/CD & Authentication
 
-## CI/CD Pipeline
+A small note on authentication in CI/CD pipelines, my homelab by design has no open internet-facing ports, instead relying entirely on Tailscale for external access. This greatly reduces the attack surface but in turn requires any Github Workflow to utilise OAuth to create an ephemeral node within the Tailnet in order to access the Proxmox node and any VMs. This node is created with least privileges in mind, allowing only ssh access to the `192.168.213.0/24` subnet that my homelab uses.
 
-Infrastructure changes in `tofu/**` are automated via GitHub Actions:
-- **Pull Requests:** Authenticates to AWS via GitHub OIDC (using immutable subject claims) and joins the tailnet via an ephemeral `tag:ci` OAuth node to run `tofu plan` against the internal Proxmox host.
-- **Merges to `main`:** Automatically runs `tofu apply`.
+A similar story with Terraform, I've chosen to store the tfstate files in S3, which necessitates authentication to AWS to read from. Instead of using long lived access keys, the Workflow authenticates via OIDC and assumes a scoped role to access the bucket.
 
-## Repository Layout
+<!--## Networking
 
-```text
-.
-├── .github/workflows/   # CI/CD workflows (OpenTofu plan/apply over Tailscale + AWS OIDC)
-├── ansible/
-│   ├── inventory/       # Proxmox dynamic inventory + group_vars (including ansible-vault)
-│   ├── playbooks/       # Entrypoint playbooks (site.yml)
-│   └── roles/           # common, docker (with Periphery), komodo_core, etc
-├── komodo/              # Declarative ResourceSync definitions (resources.toml)
-├── stacks/              # Docker Compose stacks deployed to staging/prod
-└── tofu/                # Proxmox VMs, LXCs, networking, cloud-init snippets, and S3 backend
+Personally my favourite part! The networking is backed by a virtual Linux bridge in Proxmox, which essentially acts as a virtual network switch that all VMs "plug into". The Technitium handles DNS and DHCP, giving all VMs a domain name from their hostname. -->
