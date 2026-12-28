@@ -10,6 +10,20 @@ on:
         description: "host or group to limit to"
         required: false
         default: ""
+      tag:
+        description: "role tag to limit to"
+        type: choice
+        required: true
+        default: all
+        options:
+          - all
+          - common
+          - router
+          - storage
+          - docker
+          - komodo_core
+          - komodo_periphery
+          - nvidia
 
 permissions:
   contents: read
@@ -105,14 +119,19 @@ jobs:
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         env:
           PROXMOX_TOKEN_SECRET: ${{ secrets.PROXMOX_TOKEN_SECRET }}
+          ANSIBLE_LIMIT: ${{ inputs.limit }}
+          ANSIBLE_TAG: ${{ inputs.tag }}
         run: |
-          LIMIT_FLAG=""
-          if [ -n "${{ inputs.limit }}" ]; then
-            LIMIT_FLAG="--limit ${{ inputs.limit }}"
+          ANSIBLE_ARGS=()
+          if [ -n "$ANSIBLE_LIMIT" ]; then
+            ANSIBLE_ARGS+=(--limit "$ANSIBLE_LIMIT")
+          fi
+          if [ -n "$ANSIBLE_TAG" ] && [ "$ANSIBLE_TAG" != "all" ]; then
+            ANSIBLE_ARGS+=(--tags "$ANSIBLE_TAG")
           fi
           ansible-playbook playbooks/site.yml \
             --vault-password-file ~/.vault_pass \
-            $LIMIT_FLAG
+            "${ANSIBLE_ARGS[@]}"
 
       - name: Clean up sensitive files
         if: always()

@@ -2,37 +2,45 @@
   hosts: all:!proxmox_nodes:!homeassistant # exclude pve node itself and HA
   become: true
   roles:
-    - common
+    - role: common
+      tags: [common]
     # - elastic_agent
 
 - name: Configure network router server
   hosts: networkbox
   become: true
   roles:
-    - router
+    - role: router
+      tags: [router]
 
 - name: Configure storage server
   hosts: storagebox
   become: true
   roles:
-    - storage
+    - role: storage
+      tags: [storage]
 
 - name: Bootstrap Komodo Core
   hosts: tag_komodo_core
   become: true
   roles:
-    - docker
-    - komodo_core
+    - role: docker
+      tags: [docker]
+    - role: komodo_core
+      tags: [komodo_core]
 
 - name: Configure Docker & Komodo Periphery nodes
   hosts: tag_docker
   become: true
   roles:
-    - docker
-    - komodo_periphery
+    - role: docker
+      tags: [docker]
+    - role: komodo_periphery
+      tags: [komodo_periphery]
 
 - name: Configure GPU nodes
   hosts: tag_gpu
   become: true
   roles:
-    - nvidia
+    - role: nvidia
+      tags: [nvidia]
