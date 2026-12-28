@@ -72,7 +72,7 @@ resource "proxmox_virtual_environment_vm" "storagebox" {
     aio               = "io_uring"
     backup            = true
     cache             = "none"
-    datastore_id      = "local-lvm"
+    datastore_id      = "vmdisk"
     discard           = "on"
     file_format       = "raw"
     file_id           = ""
@@ -83,7 +83,7 @@ resource "proxmox_virtual_environment_vm" "storagebox" {
     queues            = 0
     replicate         = true
     serial            = ""
-    size              = 32
+    size              = 64
     ssd               = true
   }
   disk {
@@ -466,7 +466,7 @@ resource "proxmox_virtual_environment_vm" "dockerbox" {
   reboot              = false
   reboot_after_update = true
   scsi_hardware       = "virtio-scsi-single"
-  started             = true
+  started             = false
   stop_on_destroy     = false
   tablet_device       = true
   tags                = []
@@ -722,10 +722,10 @@ resource "proxmox_virtual_environment_vm" "gpubox-vm" {
   }
 
   disk {
-    datastore_id = "local-lvm"
+    datastore_id = "vmdisk"
     file_id      = proxmox_virtual_environment_download_file.debian_13_cloudimg.id
     interface    = "scsi0"
-    size         = 48
+    size         = 128
     discard      = "on"
     ssd          = true
   }

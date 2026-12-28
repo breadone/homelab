@@ -82,7 +82,7 @@ resource "proxmox_virtual_environment_container" "logbox" {
   node_name             = var.node_name
   pool_id               = null
   protection            = false
-  start_on_boot         = false
+  start_on_boot         = true
   started               = true
   tags                  = []
   template              = false
