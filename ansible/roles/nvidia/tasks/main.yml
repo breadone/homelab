@@ -1,24 +1,51 @@
 - name: Enable contrib, non-free, and non-free-firmware in Debian sources
   ansible.builtin.replace:
     path: /etc/apt/sources.list.d/debian.sources
-    regexp: '^Components: main$'
-    replace: 'Components: main contrib non-free non-free-firmware'
+    regexp: "^Components: main$"
+    replace: "Components: main contrib non-free non-free-firmware"
 
-- name: Install kernel headers and NVIDIA driver
+- name: Install kernel headers and NVIDIA driver build dependencies
   ansible.builtin.apt:
     name:
       - "linux-headers-{{ ansible_kernel }}"
-      - nvidia-driver
       - firmware-misc-nonfree
+      - dkms
     state: present
     update_cache: true
-  register: nvidia_driver_install
 
 - name: Ensure /etc/apt/keyrings directory exists
   ansible.builtin.file:
     path: /etc/apt/keyrings
     state: directory
     mode: "0755"
+
+- name: Add NVIDIA CUDA repository signing key
+  ansible.builtin.get_url:
+    url: https://developer.download.nvidia.com/compute/cuda/repos/debian12/x86_64/cuda-archive-keyring.gpg
+    dest: /etc/apt/keyrings/cuda-archive-keyring.gpg
+    mode: "0644"
+
+- name: Add NVIDIA CUDA repository
+  ansible.builtin.deb822_repository:
+    name: nvidia-cuda-debian12
+    types: deb
+    uris: https://developer.download.nvidia.com/compute/cuda/repos/debian12/x86_64/
+    suites: /
+    signed_by: /etc/apt/keyrings/cuda-archive-keyring.gpg
+    state: present
+
+- name: Pin NVIDIA driver to the 580 branch
+  ansible.builtin.apt:
+    name: nvidia-driver-pinning-580
+    state: present
+    update_cache: true
+
+- name: Install NVIDIA driver
+  ansible.builtin.apt:
+    name: cuda-drivers
+    state: present
+    update_cache: true
+  register: nvidia_driver_install
 
 - name: Add NVIDIA Container Toolkit GPG key
   ansible.builtin.get_url:
