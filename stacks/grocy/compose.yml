@@ -1,0 +1,20 @@
+services:
+  grocy:
+    image: linuxserver/grocy:4.8.0
+    container_name: grocy
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Pacific/Auckland
+    volumes:
+      - /opt/db/grocy/config:/config
+    # ports:
+    #   - 9283:80
+    restart: unless-stopped
+    networks:
+      - bx
+
+networks:
+  bx:
+    external: true
+    name: bx
