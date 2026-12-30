@@ -39,7 +39,7 @@ jobs:
           tags: tag:ci
 
       - name: Setup OpenTofu
-        uses: opentofu/setup-opentofu@v1
+        uses: opentofu/setup-opentofu@v2
 
       - name: OpenTofu Init
         env:
