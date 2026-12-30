@@ -1,6 +1,6 @@
 services:
   sonarr:
-    image: lscr.io/linuxserver/sonarr:latest
+    image: lscr.io/linuxserver/sonarr:4.0.20.3014-ls10
     container_name: arr-sonarr
     environment:
       - PUID=1000
@@ -10,14 +10,14 @@ services:
       - /opt/db/arr/config:/config
       - /mnt/nfs/media/ARR_DL:/downloads #optional
       - /mnt/nfs/media/shows:/exttv
-#   ports:
-#     - 8989:8989
+    #   ports:
+    #     - 8989:8989
     restart: unless-stopped
     networks:
       - bx
 
   radarr:
-    image: ghcr.io/hotio/radarr:latest
+    image: ghcr.io/hotio/radarr:release-7.1.2.11103
     container_name: arr-radarr
     environment:
       - PUID=1000
@@ -27,42 +27,42 @@ services:
       - /opt/db/arr/config/radarr:/config
       - /mnt/nfs/media/ARR_DL:/downloads
       - /mnt/nfs/media/movies:/exttv
-#   ports:
-#     - 7878:7878
+    #   ports:
+    #     - 7878:7878
     restart: unless-stopped
     networks:
       - bx
 
-# qbt:
-#   container_name: arr-qbt
-#   environment:
-#     #- PAGID=10000
-#     - PGID=1000
-#     - PUID=1000
-#     - QBT_LEGAL_NOTICE=confirm
-#     - QBT_WEBUI_PORT=8080
-#     - TZ=Pacific/Auckland
-#     #- UMASK=022
-#   image: qbittorrentofficial/qbittorrent-nox:latest
-#   ports:
-#     # for bittorrent traffic
-#     - 6881:6881/tcp
-#     - 6881:6881/udp
-#     # for WebUI
-#     - 8080:8080/tcp
-#       #read_only: true
-#       #stop_grace_period: 30m
-#   tmpfs:
-#     - /tmp
-#   tty: true
-#   volumes:
-#     - /opt/db/arr/config/qbt:/config
-#     - /mnt/nfs/media/ARR_DL:/downloads
-#   networks:
-#     - bx
+  # qbt:
+  #   container_name: arr-qbt
+  #   environment:
+  #     #- PAGID=10000
+  #     - PGID=1000
+  #     - PUID=1000
+  #     - QBT_LEGAL_NOTICE=confirm
+  #     - QBT_WEBUI_PORT=8080
+  #     - TZ=Pacific/Auckland
+  #     #- UMASK=022
+  #   image: qbittorrentofficial/qbittorrent-nox:latest
+  #   ports:
+  #     # for bittorrent traffic
+  #     - 6881:6881/tcp
+  #     - 6881:6881/udp
+  #     # for WebUI
+  #     - 8080:8080/tcp
+  #       #read_only: true
+  #       #stop_grace_period: 30m
+  #   tmpfs:
+  #     - /tmp
+  #   tty: true
+  #   volumes:
+  #     - /opt/db/arr/config/qbt:/config
+  #     - /mnt/nfs/media/ARR_DL:/downloads
+  #   networks:
+  #     - bx
 
   nzbget:
-    image: lscr.io/linuxserver/nzbget:latest
+    image: lscr.io/linuxserver/nzbget:v26.3-ls277
     container_name: arr-nzbget
     environment:
       - PUID=1000
@@ -73,8 +73,8 @@ services:
     volumes:
       - /opt/db/arr/config/nzbget:/config
       - /mnt/nfs/media/ARR_DL:/downloads #optional
-#   ports:
-#     - 6789:6789
+    #   ports:
+    #     - 6789:6789
     restart: unless-stopped
     networks:
       - bx

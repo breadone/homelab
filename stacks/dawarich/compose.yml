@@ -47,7 +47,7 @@ services:
       timeout: 10s
 
   dawarich_app:
-    image: freikin/dawarich:latest
+    image: freikin/dawarich:1.26.6
     container_name: dawarich_app
     volumes:
       - /mnt/nfs/appdata/dawarich/dawarich_public:/var/app/public

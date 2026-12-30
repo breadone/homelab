@@ -1,7 +1,7 @@
 services:
   immich-machine-learning:
     container_name: immich_machine_learning
-    image: ghcr.io/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}-cuda
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.1-cuda
     restart: unless-stopped
     ports:
       - "3003:3003"

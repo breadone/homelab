@@ -1,7 +1,7 @@
 version: '3.3'
 services:
   speedtest:
-    image: openspeedtest/latest
+    image: openspeedtest/latest:1.30.7-alpine
     container_name: openspeedtest
     restart: unless-stopped
     ports:

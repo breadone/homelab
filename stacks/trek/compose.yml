@@ -1,6 +1,6 @@
 services:
   trek:
-    image: mauriceboe/trek:5
+    image: mauriceboe/trek:5.3.1
     container_name: trek
     read_only: true
     security_opt:
