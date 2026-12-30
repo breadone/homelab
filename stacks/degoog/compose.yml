@@ -1,0 +1,31 @@
+services:
+  degoog:
+    image: ghcr.io/degoog-org/degoog:latest
+    volumes:
+      - /opt/db/degoog/data:/app/data
+    # ports:
+    #   - "4444:4444"
+    networks: [degoog-net, bx]
+    restart: unless-stopped
+    environment:
+      DEGOOG_BASE_URL: "https://search.bread.one"
+
+  degoog-mcp:
+    image: ghcr.io/degoog-org/mcp:latest
+    depends_on:
+      - degoog
+    # ports:
+    #   - "4443:4443"
+    volumes:
+      - /opt/db/degoog/mcp-data:/data
+    networks: [degoog-net, bx]
+    restart: unless-stopped
+    environment:
+      DEGOOG_MCP_DEGOOG_URL: "https://search-mcp.bread.one"
+
+networks:
+  degoog-net:
+    driver: bridge
+  bx:
+    external: true
+    name: bx

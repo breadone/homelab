@@ -159,6 +159,19 @@ GITEA_DB_PASSWD=[[GITEA_DB_PASSWD]]
 """
 
 [[stack]]
+name = "degoog"
+tags = ["prod"]
+deploy = true
+config.poll_for_updates = true
+config.server = "dockerbox-prod"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/degoog"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false
+
+[[stack]]
 name = "arr"
 tags = ["prod"]
 deploy = true
