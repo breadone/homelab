@@ -28,10 +28,4 @@ fleet.bread.one {
 	}
 }
 
-pipbs.bread.one {
-	reverse_proxy https://192.168.88.245:8007 {
-		transport http {
-			tls_insecure_skip_verify
-		}
-	}
-}
+import rps pipbs pipbs.bx 8007
