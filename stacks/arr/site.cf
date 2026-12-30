@@ -1,0 +1,4 @@
+import rp sonarr sonarr 8989
+import rp radarr radarr 7878
+import rp nzb nzbget 6789
+import rp qbt qbt 8080
