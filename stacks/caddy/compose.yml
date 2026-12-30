@@ -7,9 +7,8 @@ services:
       - "80:80"
       - "443:443"
       - "443:443/udp"
-    command: caddy run --config /etc/caddy/stacks/caddy/Caddyfile --adapter caddyfile
     volumes:
-      - ../:/etc/caddy/stacks:ro
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - /mnt/nfs/appdata/caddy/data:/data
       - /mnt/nfs/appdata/caddy/config:/config
     networks:

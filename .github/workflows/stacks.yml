@@ -46,18 +46,14 @@ jobs:
           -H "X-Api-Secret: $KOMODO_API_SECRET" \
           -d '{"sync": "iac"}'
 
+
       - name: Deploy changed stacks
         run: |
           if [ -n "${{ inputs.stack }}" ]; then
             STACKS="${{ inputs.stack }}"
           elif [ "${{ github.event_name }}" = "push" ]; then
             # Only target modified files, newly added stacks (A) are deployed by RunSync
-            STACKS=$(git diff --name-only --diff-filter=M "${{ github.event.before }}" "${{ github.sha }}" -- 'stacks/' ':(exclude)stacks/**/*.caddyfile' | cut -d/ -f2)
-            # Caddy tracks main and uses its own checkout, so deploy it for route changes there.
-            if [ "${{ github.ref }}" = "refs/heads/main" ] && [ -n "$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'stacks/**/*.caddyfile')" ]; then
-              STACKS=$(printf '%s\n%s\n' "$STACKS" caddy)
-            fi
-            STACKS=$(printf '%s\n' "$STACKS" | sort -u)
+            STACKS=$(git diff --name-only --diff-filter=M "${{ github.event.before }}" "${{ github.sha }}" -- 'stacks/' | cut -d/ -f2 | sort -u)
           else
             STACKS=""
           fi
@@ -70,3 +66,4 @@ jobs:
               -H "X-Api-Secret: $KOMODO_API_SECRET" \
               -d "{\"stack\": \"$stack\"}"
           done
+
