@@ -9,6 +9,7 @@ services:
     restart: unless-stopped
     environment:
       DEGOOG_BASE_URL: "https://search.bread.one"
+      DEGOOG_DANGEROUSLY_NO_PASSWORD: true # local network only
 
   degoog-mcp:
     image: ghcr.io/degoog-org/mcp:latest
@@ -22,6 +23,12 @@ services:
     restart: unless-stopped
     environment:
       DEGOOG_MCP_DEGOOG_URL: "https://search-mcp.bread.one"
+
+  camoufox:
+    image: ghcr.io/Korosys/camoufox-degoog:latest
+    # ports:
+    #   - "3000:3000"
+    restart: unless-stopped
 
 networks:
   degoog-net:
