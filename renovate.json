@@ -15,9 +15,11 @@
             "matchPackageNames": [
                 "postgis/postgis",
                 "postgres",
+                "docker.io/library/postgres",
                 "lscr.io/linuxserver/mariadb",
                 "ghcr.io/immich-app/postgres",
                 "redis",
+                "docker.io/valkey/valkey",
                 "valkey/valkey"
             ],
             "enabled": false
