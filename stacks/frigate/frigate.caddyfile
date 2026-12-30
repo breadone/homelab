@@ -1,7 +1,0 @@
-frigate.bread.one {
-	reverse_proxy https://gpubox-vm.bx:8971 {
-		transport http {
-			tls_insecure_skip_verify
-		}
-	}
-}
