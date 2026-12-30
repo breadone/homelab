@@ -1,0 +1,2 @@
+import rp ai gpubox-vm.bx 3000 # Open WebUI
+import rp ollama gpubox-vm.bx 11434
