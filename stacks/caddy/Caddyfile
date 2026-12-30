@@ -58,6 +58,8 @@ import rp memos memos 5230
 
 #import rp music navidrome 4533	# Music Assistant
 
+import rp ollama gpubox-vm.bx 11434
+
 import rp photos storagebox.bx 3923	# Copyparty
 
 import rp search degoog 4444	# Degoog
