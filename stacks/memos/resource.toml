@@ -1,0 +1,12 @@
+[[stack]]
+name = "memos"
+tags = ["prod"]
+deploy = true
+config.poll_for_updates = true
+config.server = "dockerbox-prod"
+config.repo = "breadone/homelab"
+config.branch = "main"
+config.run_directory = "stacks/memos"
+config.file_paths = ["compose.yml"]
+config.auto_pull = true
+config.destroy_before_deploy = false

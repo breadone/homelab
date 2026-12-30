@@ -38,7 +38,7 @@ jobs:
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
 
-      - name: Execute Komodo ResourceSync
+      - name: Execute Komodo ResourceSync (toml file changes)
         run: |
           curl -fsSL -X POST "$KOMODO_URL/execute/RunSync" \
           -H "Content-Type: application/json" \
@@ -46,13 +46,14 @@ jobs:
           -H "X-Api-Secret: $KOMODO_API_SECRET" \
           -d '{"sync": "iac"}'
 
-      - name: Deploy changed stacks
+      - name: Deploy changed stacks (compose file changes)
         run: |
           if [ -n "${{ inputs.stack }}" ]; then
             STACKS="${{ inputs.stack }}"
           elif [ "${{ github.event_name }}" = "push" ]; then
-            # Only target modified files, newly added stacks (A) are deployed by RunSync
-            STACKS=$(git diff --name-only --diff-filter=M "${{ github.event.before }}" "${{ github.sha }}" -- 'stacks/' ':(exclude)stacks/**/site.cf' | cut -d/ -f2)
+            # Resource declarations are reconciled by RunSync; route changes deploy Caddy below.
+            # Only target modified files, newly added stacks (A) are deployed by RunSync.
+            STACKS=$(git diff --name-only --diff-filter=M "${{ github.event.before }}" "${{ github.sha }}" -- 'stacks/' ':(exclude)stacks/**/site.cf' ':(exclude)stacks/**/resource.toml' | cut -d/ -f2)
             # Caddy tracks main and uses its own checkout of the stack tree.
             if [ "${{ github.ref }}" = "refs/heads/main" ] && [ -n "$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'stacks/**/site.cf')" ]; then
               STACKS=$(printf '%s\n%s\n' "$STACKS" caddy)
