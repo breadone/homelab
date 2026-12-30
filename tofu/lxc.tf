@@ -104,7 +104,7 @@ resource "proxmox_virtual_environment_container" "logbox" {
   }
   disk {
     acl           = false
-    datastore_id  = "local-lvm"
+    datastore_id  = "vmdisk"
     mount_options = []
     quota         = false
     replicate     = true
