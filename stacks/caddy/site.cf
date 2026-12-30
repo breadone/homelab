@@ -1,31 +1,8 @@
-# import rp dc copyparty-dc 3923 # Copyparty
 import ip dns 2 5380 # Technitium
-import rp elastic logbox.bx 5601
 import rp kb logbox.bx 5601
-# import rp gist opengist 6157 # Opengist
-# import rp grocy grocy 80 # Grocy
 import rp komodo 192.168.213.6 9120
-# import rp photos storagebox.bx 3923 # Copyparty
-# import rp search degoog 4444 # Degoog
-# import rp mcpsearch degoog-mcp 4443 # Degoog MCP
-import rp home 192.168.88.80 8123 # Home Assistant
-
-bx.bread.one {
-	reverse_proxy https://192.168.88.5:8006 {
-		transport http {
-			tls_insecure_skip_verify
-		}
-	}
-}
-
-fleet.bread.one {
-	reverse_proxy https://logbox.bx:8220 {
-		transport http {
-			tls_insecure_skip_verify
-		}
-		header_up Host {upstream_hostport}
-		header_up X-Forwarded-Proto https
-	}
-}
+import rp home homeassistant.bx 8123 # Home Assistant
 
 import rps pipbs pipbs.bx 8007
+import rps bx pve.bx 8006
+import rps fleet logbox.bx 8220
