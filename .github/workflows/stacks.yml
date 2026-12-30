@@ -2,10 +2,11 @@ name: Komodo GitOps Deploy
 
 on:
   push:
-    branches: [main, env-staging]
+    branches: [env-staging]
     paths:
       - "komodo/**"
       - "stacks/**"
+  workflow_call:
   workflow_dispatch:
     inputs:
       stack:
