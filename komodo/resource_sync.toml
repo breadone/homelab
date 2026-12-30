@@ -3,3 +3,4 @@ name = "iac"
 [resource_sync.config]
 repo = "breadone/homelab"
 resource_path = ["stacks", "komodo"]
+delete = true
