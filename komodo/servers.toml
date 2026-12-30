@@ -1,0 +1,9 @@
+[[server]]
+name = "dockerbox-prod"
+[server.config]
+enabled = true
+
+[[server]]
+name = "gpubox-vm"
+[server.config]
+enabled = true
