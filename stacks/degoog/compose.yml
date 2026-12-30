@@ -22,7 +22,7 @@ services:
     networks: [degoog-net, bx]
     restart: unless-stopped
     environment:
-      DEGOOG_MCP_DEGOOG_URL: "https://search-mcp.bread.one"
+      DEGOOG_MCP_DEGOOG_URL: "http://degoog:4444"
 
   camoufox:
     image: ghcr.io/korosys/camoufox-degoog:latest
