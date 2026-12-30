@@ -25,7 +25,7 @@ services:
       DEGOOG_MCP_DEGOOG_URL: "https://search-mcp.bread.one"
 
   camoufox:
-    image: ghcr.io/Korosys/camoufox-degoog:latest
+    image: ghcr.io/korosys/camoufox-degoog:latest
     # ports:
     #   - "3000:3000"
     restart: unless-stopped
