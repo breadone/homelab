@@ -1,0 +1,32 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": [
+        "config:recommended"
+    ],
+    "packageRules": [
+        {
+            "matchDatasources": [
+                "docker"
+            ],
+            "automerge": false,
+            "minimumReleaseAge": "3 days"
+        },
+        {
+            "matchPackageNames": [
+                "postgis/postgis",
+                "postgres",
+                "lscr.io/linuxserver/mariadb",
+                "ghcr.io/immich-app/postgres",
+                "redis",
+                "valkey/valkey"
+            ],
+            "enabled": false
+        },
+        {
+            "matchPackageNames": [
+                "ghcr.io/hotio/radarr"
+            ],
+            "versionCompatibility": "^release-(?<version>.*)$"
+        }
+    ]
+}
