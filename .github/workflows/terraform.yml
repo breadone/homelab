@@ -59,7 +59,7 @@ jobs:
 
       - name: Comment TF Plan on PR
         if: github.event_name == 'pull_request' && always() # needed if a previous step fails, this runs regardless
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
